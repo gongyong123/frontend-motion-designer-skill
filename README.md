@@ -60,6 +60,7 @@ The skill currently covers:
 │   └── tool-editor.md
 ├── scripts/
 │   ├── install-local.bat
+│   ├── install-local.command
 │   ├── install-local.ps1
 │   └── install-local.sh
 └── tests/
@@ -85,6 +86,12 @@ macOS/Linux:
 git clone https://github.com/gongyong123/frontend-experience-designer-skill.git
 cd frontend-experience-designer-skill
 bash scripts/install-local.sh
+```
+
+macOS double-click option:
+
+```text
+Double-click scripts/install-local.command
 ```
 
 Windows Command Prompt:
@@ -122,6 +129,13 @@ macOS/Linux:
 ```bash
 cd frontend-experience-designer-skill-main
 bash scripts/install-local.sh
+```
+
+macOS double-click option:
+
+```text
+Open frontend-experience-designer-skill-main/scripts
+Double-click install-local.command
 ```
 
 Windows:

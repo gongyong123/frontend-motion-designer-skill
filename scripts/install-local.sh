@@ -22,6 +22,7 @@ if command -v rsync >/dev/null 2>&1; then
     "$REPO_ROOT/" "$TARGET/"
 else
   mkdir -p "$TARGET"
+  rm -rf "$TARGET/agents" "$TARGET/references"
   cp -R "$REPO_ROOT/SKILL.md" "$TARGET/"
   cp -R "$REPO_ROOT/agents" "$TARGET/"
   cp -R "$REPO_ROOT/references" "$TARGET/"

@@ -59,6 +59,8 @@ The skill currently covers:
 │   ├── project-classifier.md
 │   └── tool-editor.md
 ├── scripts/
+│   ├── install-local.bat
+│   ├── install-local.ps1
 │   └── install-local.sh
 └── tests/
     └── manual-scenarios.md
@@ -66,9 +68,18 @@ The skill currently covers:
 
 ## Install Locally
 
-After installing or updating the skill, restart Codex so the new metadata and instructions are loaded.
+These scripts install the skill into the Codex user config directory, not the Codex app installation directory.
+
+Default install locations:
+
+- macOS/Linux: `~/.codex/skills/frontend-experience-designer`
+- Windows: `%USERPROFILE%\.codex\skills\frontend-experience-designer`
+
+If `CODEX_HOME` is set, the scripts install into `$CODEX_HOME/skills/frontend-experience-designer` instead. After installing or updating the skill, restart Codex so the new metadata and instructions are loaded.
 
 ### With Git
+
+macOS/Linux:
 
 ```bash
 git clone https://github.com/gongyong123/frontend-experience-designer-skill.git
@@ -76,7 +87,17 @@ cd frontend-experience-designer-skill
 bash scripts/install-local.sh
 ```
 
+Windows Command Prompt:
+
+```bat
+git clone https://github.com/gongyong123/frontend-experience-designer-skill.git
+cd frontend-experience-designer-skill
+scripts\install-local.bat
+```
+
 To update later:
+
+macOS/Linux:
 
 ```bash
 cd frontend-experience-designer-skill
@@ -84,18 +105,42 @@ git pull
 bash scripts/install-local.sh
 ```
 
+Windows Command Prompt:
+
+```bat
+cd frontend-experience-designer-skill
+git pull
+scripts\install-local.bat
+```
+
 ### Without Git
 
-Use GitHub's **Code > Download ZIP** button, unzip the archive, then run:
+Use GitHub's **Code > Download ZIP** button and unzip the archive.
+
+macOS/Linux:
 
 ```bash
 cd frontend-experience-designer-skill-main
 bash scripts/install-local.sh
 ```
 
+Windows:
+
+```text
+Open frontend-experience-designer-skill-main\scripts
+Double-click install-local.bat
+```
+
+Windows PowerShell:
+
+```powershell
+cd frontend-experience-designer-skill-main
+powershell -ExecutionPolicy Bypass -File scripts\install-local.ps1
+```
+
 If the unzipped folder has a different name, `cd` into that folder instead.
 
-Command-line option without Git:
+Command-line option without Git on macOS/Linux:
 
 ```bash
 curl -L -o frontend-experience-designer-skill.zip https://github.com/gongyong123/frontend-experience-designer-skill/archive/refs/heads/main.zip

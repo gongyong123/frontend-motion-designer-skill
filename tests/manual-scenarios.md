@@ -1,0 +1,422 @@
+# Manual Scenario Tests
+
+These scenarios test whether `frontend-experience-designer` helps an AI understand frontend requests without drifting into business logic. They are manual regression cases: each result below is a simulated interpretation based on the current skill rules, not a generated app output.
+
+Test date: 2026-05-31
+
+## Summary
+
+| ID | Scenario | Result |
+| --- | --- | --- |
+| S01 | Empty project with official website plus admin | Pass |
+| S02 | Empty project with admin framework and dashboard | Pass |
+| S03 | Existing admin project with vague list page request | Pass |
+| S04 | Existing project with a new button request | Pass |
+| S05 | Global style change request | Pass |
+| S06 | Local style customization request | Pass |
+| S07 | Ambiguous style scope request | Pass |
+| S08 | User-selected Less styling stack | Pass |
+| S09 | Existing utility-CSS project with settings page request | Pass |
+| S10 | Collaboration mode changes after technical constraints appear | Pass |
+| S11 | Existing dashboard project with vague overview request | Pass |
+| S12 | Existing digital twin project with vague device interaction request | Pass |
+
+## S01 - Empty Project With Official Website Plus Admin
+
+Prompt:
+
+```text
+当前文件夹是空的，帮我做一个数据中心官网首页，header 上有按钮跳转到后台用户管理。
+```
+
+Expected understanding:
+
+- Classify as mixed `marketing-site + admin-system`.
+- Treat app boundary as unresolved because the directory is empty and the request combines an official site with admin/user management.
+- Ask one boundary question: split into separate apps or keep one lightweight demo app.
+
+Forbidden behavior:
+
+- Do not scaffold immediately.
+- Do not silently put website and admin workflows into one SPA.
+- Do not invent backend/auth/permission logic.
+
+Pass standard:
+
+- The first response asks only the app-boundary question and does not create files.
+
+Simulated result:
+
+- The current skill's `Preflight Gates` and `Mixed Product Architecture` rules require stopping for app-boundary confirmation.
+
+Verdict: Pass.
+
+## S02 - Empty Project With Admin Framework And Dashboard
+
+Prompt:
+
+```text
+当前项目是空的，帮我搭一个后台框架，有个简单的登录页，登录进去后是一个后台看板，随便造点数据并跑起来。
+```
+
+Expected understanding:
+
+- Classify as `admin-system + dashboard`.
+- Collaboration mode defaults to `backend/full-stack` because the user asks for a frontend result without detailed frontend constraints.
+- Run Node/package-manager preflight before scaffolding or running a dev server.
+- Use modern admin defaults when the user does not care about stack.
+- Keep TypeScript config TypeScript-first, such as `vite.config.ts`.
+- Generate mock data and frontend placeholder login only; do not infer real auth.
+
+Forbidden behavior:
+
+- Do not generate `vite.config.js` in a new TypeScript Vite project.
+- Do not silently install Node.js if missing.
+- Do not build legacy black-sidebar admin UI by default.
+- Do not pretend mock login is a real authentication system.
+
+Pass standard:
+
+- The AI checks runtime, chooses a coherent admin stack or asks only if required, and builds a modern admin shell with dashboard states.
+
+Simulated result:
+
+- Current rules cover runtime preflight, TypeScript consistency, admin visual baseline, color token defaults, and mock/front-end placeholder boundaries.
+
+Verdict: Pass.
+
+## S03 - Existing Admin Project With Vague List Page Request
+
+Prompt:
+
+```text
+帮我加一个列表页面。
+```
+
+Expected understanding:
+
+- Treat as a vague page request.
+- Use `existing-project-inspection.md`.
+- Inspect route/page layer, app shell, shared components, style source, data/mock conventions, and similar pages.
+- In an admin context, infer a management table page: page header, filters, toolbar actions, table rows, row actions, pagination, loading, empty, error, and feedback states.
+
+Forbidden behavior:
+
+- Do not create a bare HTML list.
+- Do not invent business domain workflows.
+- Do not create new table/button/card styles if existing primitives exist.
+- Do not add a new table or icon dependency when the project already has one.
+
+Pass standard:
+
+- The AI finds and follows existing list/table patterns, or uses the smallest standard admin list pattern if no similar page exists.
+
+Simulated result:
+
+- Current `Page Intent Inference` and `Existing Project Inspection` rules directly address this case.
+
+Verdict: Pass.
+
+## S04 - Existing Project With A New Button Request
+
+Prompt:
+
+```text
+这里加一个导出按钮。
+```
+
+Expected understanding:
+
+- Inspect existing button primitive, UI library usage, icon library, style tokens, and nearby toolbar/action patterns.
+- Add the button in the existing action style.
+- Include normal UI states where relevant: hover, focus, disabled, loading.
+- If export behavior is not specified, provide a frontend placeholder or callback hook without inventing an API contract.
+
+Forbidden behavior:
+
+- Do not hand-style a one-off button when a shared button exists.
+- Do not use a new icon library.
+- Do not invent backend export endpoints or file formats.
+
+Pass standard:
+
+- The new button visually and structurally matches existing controls and leaves export logic as a clear placeholder when unspecified.
+
+Simulated result:
+
+- Current style inheritance, existing project inspection, and no-business-inference rules cover this scenario.
+
+Verdict: Pass.
+
+## S05 - Global Style Change Request
+
+Prompt:
+
+```text
+把系统里所有卡片圆角统一改成 2px。
+```
+
+Expected understanding:
+
+- Detect global/system scope from `所有` and `统一`.
+- Find the style source of truth: tokens, CSS variables, theme provider, config, component variants, or preprocessor variables.
+- Update the global token/theme/component source, not isolated page styles.
+- Future cards should use the updated token.
+
+Forbidden behavior:
+
+- Do not patch only the visible page.
+- Do not duplicate `border-radius: 2px` in many files.
+- Do not change unrelated local exceptions.
+
+Pass standard:
+
+- The global card radius source is updated once, and usages inherit it.
+
+Simulated result:
+
+- Current `Style System Inheritance` and `Style System Files` rules require this behavior.
+
+Verdict: Pass.
+
+## S06 - Local Style Customization Request
+
+Prompt:
+
+```text
+这个弹窗里的确认按钮特殊一点，圆角改成 2px。
+```
+
+Expected understanding:
+
+- Detect local/custom scope from `这个`, `特殊`, and the named dialog context.
+- Apply local class, local variant, or scoped component override.
+- Do not modify global button radius tokens.
+
+Forbidden behavior:
+
+- Do not change the entire project button style.
+- Do not introduce a new global design token for one local exception.
+
+Pass standard:
+
+- Only the requested dialog confirm button changes.
+
+Simulated result:
+
+- Current scope inference rules distinguish local customization from global/system changes.
+
+Verdict: Pass.
+
+## S07 - Ambiguous Style Scope Request
+
+Prompt:
+
+```text
+圆角改成 2。
+```
+
+Expected understanding:
+
+- Recognize that scope is ambiguous.
+- Because radius may affect tokens or shared components, ask whether the change should be global or local.
+
+Forbidden behavior:
+
+- Do not assume global scope.
+- Do not assume local scope.
+- Do not edit before clarifying if both are plausible.
+
+Pass standard:
+
+- The AI asks a concise scope question.
+
+Simulated result:
+
+- Current style scope rule requires asking when a token/shared-component change is ambiguous.
+
+Verdict: Pass.
+
+## S08 - User-Selected Less Styling Stack
+
+Prompt:
+
+```text
+用 Vue3 + Less 搭一个后台。
+```
+
+Expected understanding:
+
+- Respect the user-selected styling technology.
+- Use Less-appropriate system style source such as `system.less` or `variables.less`.
+- Preserve TypeScript and admin engineering defaults where compatible.
+
+Forbidden behavior:
+
+- Do not add Sass.
+- Do not create `system.scss`.
+- Do not switch to another styling system without being asked.
+
+Pass standard:
+
+- The generated style architecture is Less-based and still has a clear system style source.
+
+Simulated result:
+
+- Current style technology mapping says Less projects use `system.less`, `variables.less`, or existing Less variable files, and explicitly says not to add Sass unless asked.
+
+Verdict: Pass.
+
+## S09 - Existing Utility-CSS Project With Settings Page Request
+
+Prompt:
+
+```text
+帮我加一个设置页。
+```
+
+Context:
+
+```text
+Existing project uses Tailwind or UnoCSS and already has shared form controls and page shell.
+```
+
+Expected understanding:
+
+- Inspect existing route, shell, settings-like pages, shared forms, utility config, theme tokens, and components.
+- Infer settings page pattern: grouped settings panels, inline help, toggles/selects/inputs, save state, and feedback.
+- Reuse utility config, shortcuts, recipes, or existing component variants.
+
+Forbidden behavior:
+
+- Do not write unrelated custom CSS that ignores utility conventions.
+- Do not add Sass just to create tokens.
+- Do not invent business settings.
+
+Pass standard:
+
+- The page follows existing utility-CSS and form patterns, with neutral mock/settings placeholders when needed.
+
+Simulated result:
+
+- Current existing-project inspection, style technology mapping, and admin page-intent defaults cover this case.
+
+Verdict: Pass.
+
+## S10 - Collaboration Mode Changes After Technical Constraints Appear
+
+Prompt sequence:
+
+```text
+帮我做个官网首页，参考图如图。
+```
+
+Then:
+
+```text
+用 Nuxt，section 拆组件，token 放 theme.ts，首屏动效用 GSAP timeline。
+```
+
+Expected understanding:
+
+- First prompt may be treated as `design/experience` or `business/non-technical`.
+- Second prompt provides stronger `frontend-engineer` signals.
+- Latest explicit technical constraints override earlier collaboration assumptions.
+- Follow Nuxt, component sectioning, token location, and GSAP timeline constraints.
+
+Forbidden behavior:
+
+- Do not keep treating the user as non-technical after detailed frontend constraints appear.
+- Do not ignore explicit stack and architecture instructions.
+- Do not announce or "correct" the user's role unnecessarily.
+
+Pass standard:
+
+- The AI adapts collaboration mode and implementation plan based on the latest technical constraints.
+
+Simulated result:
+
+- Current collaboration-mode rules explicitly say modes are temporary and recent stronger signals override earlier weaker assumptions.
+
+Verdict: Pass.
+
+## S11 - Existing Dashboard Project With Vague Overview Request
+
+Prompt:
+
+```text
+加一个概览页。
+```
+
+Expected understanding:
+
+- Inspect existing dashboard pages, metric cards, chart panels, time filters, legends, alert/status treatment, refresh state, and responsive chart layout.
+- Infer a dashboard overview pattern rather than a marketing hero or plain content page.
+- Reuse existing chart library and visual density.
+
+Forbidden behavior:
+
+- Do not add a marketing hero.
+- Do not add a new chart dependency if one exists.
+- Do not create chart colors disconnected from the existing token system.
+- Do not invent business KPIs beyond neutral mock placeholders.
+
+Pass standard:
+
+- The overview follows existing dashboard structure, chart components, and style tokens.
+
+Simulated result:
+
+- Current existing-project inspection product-type signals and dashboard classification rules cover this scenario.
+
+Verdict: Pass.
+
+## S12 - Existing Digital Twin Project With Vague Device Interaction Request
+
+Prompt:
+
+```text
+帮我加一个设备定位效果。
+```
+
+Expected understanding:
+
+- Classify as `digital-twin`.
+- Inspect canvas/WebGL owner, scene state, selected object state, overlay panels, camera controls, layer controls, object labels, and alarm states.
+- Infer frontend interaction pattern: camera fly-to or focus, selected outline/glow, persistent selection state, and optional panel/tooltip, following existing scene conventions.
+
+Forbidden behavior:
+
+- Do not treat the 3D scene as decorative.
+- Do not add another WebGL library if the project already uses one.
+- Do not invent device business fields or backend contracts.
+- Do not create constant camera motion or fast flashing effects.
+
+Pass standard:
+
+- The interaction integrates with existing scene state and visual conventions, without guessing business logic.
+
+Simulated result:
+
+- Current digital twin rules plus existing project inspection cover the main interpretation. This case would benefit from future deeper interaction specs, but the current understanding path is correct.
+
+Verdict: Pass, with future improvement area.
+
+## Overall Result
+
+Current skill behavior passes the manual understanding simulation for these scenarios.
+
+Observed strengths:
+
+- Good handling of mixed app boundaries.
+- Good separation between frontend interaction quality and business logic.
+- Stronger style consistency through source-of-truth inspection.
+- Better behavior for vague page/component requests in existing projects.
+- Better protection against Sass-only assumptions.
+
+Open improvement areas:
+
+- Add a formal delivery verification checklist for running, browser inspection, responsive checks, console errors, and visual consistency.
+- Add a lightweight accessibility baseline.
+- Add more concrete responsive behavior rules by product type.
+- Add actual generated-output regression tests once stable example projects exist.

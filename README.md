@@ -44,20 +44,22 @@ The skill currently covers:
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
-└── references/
-    ├── admin-system.md
-    ├── architecture-defaults.md
-    ├── dashboard.md
-    ├── developer-portal.md
-    ├── digital-twin.md
-    ├── existing-project-inspection.md
-    ├── library-selection.md
-    ├── marketing-site.md
-    ├── motion-patterns.md
-    ├── performance-checklist.md
-    ├── premium-website-motion.md
-    ├── project-classifier.md
-    └── tool-editor.md
+├── references/
+│   ├── admin-system.md
+│   ├── architecture-defaults.md
+│   ├── dashboard.md
+│   ├── developer-portal.md
+│   ├── digital-twin.md
+│   ├── existing-project-inspection.md
+│   ├── library-selection.md
+│   ├── marketing-site.md
+│   ├── motion-patterns.md
+│   ├── performance-checklist.md
+│   ├── premium-website-motion.md
+│   ├── project-classifier.md
+│   └── tool-editor.md
+└── tests/
+    └── manual-scenarios.md
 ```
 
 ## Local Development

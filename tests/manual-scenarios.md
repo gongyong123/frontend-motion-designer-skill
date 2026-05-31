@@ -25,6 +25,7 @@ Test date: 2026-05-31
 | S15 | Admin create/edit modal extracted as page-owned component | Pass |
 | S16 | Existing English project receives Chinese page request | Pass |
 | S17 | Standard role CRUD page creates page-owned modal component | Pass |
+| S18 | Chinese entity-table CRUD request creates page-owned modal component | Pass |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -610,6 +611,47 @@ Pass standard:
 Simulated result:
 
 - Current `Page Intent Defaults`, `Admin Page Component Organization`, and `Existing Project Inspection` rules require create/edit dialogs for standard CRUD pages to be extracted into page-owned components and created under the project-preferred folder when missing.
+
+Verdict: Pass.
+
+## S18 - Chinese Entity-Table CRUD Request Creates Page-Owned Modal Component
+
+Prompt:
+
+```text
+帮我加一个任务表的增删改查页面。
+```
+
+Context:
+
+```text
+Existing admin project has route views under src/views and no existing task page component folder.
+```
+
+Expected understanding:
+
+- Classify as `admin-system`.
+- Treat `任务表` plus `增删改查` as a standard task management CRUD page, not a bare table.
+- Infer a task feature and follow project naming/casing conventions for the route, navigation, mock/API placeholders, and components.
+- Create a page-owned component folder according to project convention, such as `src/components/pages/task/`.
+- Extract the create/edit task modal, drawer, or form surface into a page-owned component such as `src/components/pages/task/TaskModal.vue` or framework equivalent.
+- Keep the route/view file focused on page orchestration: filters, table data, selected row, modal mode, and callbacks.
+
+Forbidden behavior:
+
+- Do not implement the create/edit form, modal, or drawer inline inside `src/views/task.vue`.
+- Do not skip component extraction because the prompt does not explicitly mention `弹窗`, `抽屉`, or `组件`.
+- Do not create `src/views/task/components` unless the existing project already uses that convention.
+- Do not put task-specific modal logic into global shared components.
+- Do not invent task workflow, ownership, permissions, scheduling, or backend persistence rules.
+
+Pass standard:
+
+- A task CRUD page includes a route/view plus a separate page-owned create/edit modal/drawer/form component, with consistent project style and neutral frontend-only assumptions.
+
+Simulated result:
+
+- Current `Page Intent Inference`, `Page Intent Defaults`, `Admin Page Component Organization`, and `Existing Project Inspection` rules explicitly map Chinese `任务表` and `增删改查` wording to a CRUD management page that requires page-owned create/edit components.
 
 Verdict: Pass.
 

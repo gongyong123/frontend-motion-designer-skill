@@ -95,6 +95,40 @@ Use this when the user provides field information through a screenshot, uploaded
 
 Do not infer backend contracts, persistence semantics, permissions, approval flows, billing rules, real validation rules, or hidden domain logic from fields alone. Use frontend placeholders and mock data unless the user provides those requirements.
 
+## Field Type Confidence
+
+Field type inference must be confidence-aware. Do not force uncertain screenshot fields into precise controls just to finish faster.
+
+- High confidence: declared OpenAPI/JSON Schema/TypeScript/database types, explicit enum lists, stable JSON sample value types, or strong name-plus-value evidence such as `enabled: true`. Use the matching control directly.
+- Medium confidence: screenshot/table fields with suggestive labels and samples, such as `状态`, `类型`, `等级`, `金额`, `创建时间`, or `是否启用`. Present a concise field mapping for user confirmation before implementation when it materially affects form controls or filters.
+- Low confidence: blurry screenshots, missing samples, generic names such as `value`, `type`, `code`, mixed sample types, or fields where the control could be string, enum, boolean, number, or date. Prefer conservative text input/display, or ask for confirmation if the choice affects the page structure.
+
+Suggested confirmation format:
+
+```text
+I read the fields this way:
+- Order No: string, table/search
+- Status: enum/status, select filter and tag
+- Amount: amount, numeric display/input
+- Created At: datetime, date range filter
+- Remark: long text, textarea/detail
+
+Tell me what to change. If this is not clear yet, I will continue with this conservative mapping and keep the field config easy to update.
+```
+
+If the user confirms, says "先这样", "暂时不明确", or otherwise accepts the guess, proceed with the conservative mapping. Keep field configuration centralized so later type corrections are easy. If the user provides an API documentation URL and endpoint, inspect the documented response schema or sample response before mapping fields; prefer declared schema types over visual screenshot inference.
+
+## Admin Page Component Organization
+
+Keep admin pages maintainable by separating page-owned components from shared components.
+
+- Shared reusable primitives belong in the project's shared component area, such as `src/components`, `src/shared/components`, `components/ui`, or the existing equivalent. Examples: base buttons, cards, data tables, form items, empty states, status tags, upload controls, and common modals.
+- Business page components belong near the page or in a page-scoped components folder. Examples: user create/edit modal, order detail drawer, role assignment panel, product filter form, page-specific batch action bar.
+- For a page such as `src/views/user.vue`, prefer a colocated page component path that follows the project convention, such as `src/components/pages/user/UserModal.vue`, `src/views/user/components/UserModal.vue`, `src/pages/user/components/UserModal.tsx`, or the framework equivalent.
+- Do not put page-specific modals, drawers, field forms, or table action panels into global shared components unless they are genuinely reused across multiple pages.
+- Do not keep large create/edit/detail modal code inline inside the page when it makes the page hard to scan. Extract it into a page-owned component and pass data/events through clear props/emits/callbacks according to the framework.
+- Existing project conventions beat these defaults. Follow current folder naming, casing, colocated component style, and import aliases.
+
 ## Avoid
 
 - Big marketing heroes.

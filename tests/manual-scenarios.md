@@ -21,6 +21,8 @@ Test date: 2026-05-31
 | S11 | Existing dashboard project with vague overview request | Pass |
 | S12 | Existing digital twin project with vague device interaction request | Pass |
 | S13 | Admin page from user-provided field screenshot or schema | Pass |
+| S14 | Uncertain field types require confirmation or conservative mapping | Pass |
+| S15 | Admin create/edit modal extracted as page-owned component | Pass |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -446,6 +448,84 @@ Pass standard:
 Simulated result:
 
 - Current `Page Intent Inference` and `Field-Driven Admin Pages` rules instruct the AI to convert user-provided fields into table/filter/form/detail/mock structures while respecting later interaction and design specs and avoiding business inference.
+
+Verdict: Pass.
+
+## S14 - Uncertain Field Types Require Confirmation Or Conservative Mapping
+
+Prompt:
+
+```text
+这是一个表格截图，帮我按这些字段生成后台管理页面。字段里有 状态、类型、编号、数量、value、创建时间。
+```
+
+Expected understanding:
+
+- Classify as `admin-system`.
+- Treat screenshot/table fields as weak to medium confidence unless labels and cell samples are clear.
+- Build a field confidence model:
+  - `创建时间`: likely datetime, high or medium depending on visible samples;
+  - `数量`: likely number if samples are numeric;
+  - `状态` / `类型`: likely enum/status but not necessarily boolean;
+  - `编号`: likely string, not number by default because identifiers may contain leading zeros or prefixes;
+  - `value`: low confidence, default to string/text unless samples strongly indicate otherwise.
+- If uncertain fields affect form controls or filters, present a concise type guess table and ask the user to confirm.
+- If the user says "先这样" or "暂时不明确", proceed with conservative mapping and centralized field config.
+
+Forbidden behavior:
+
+- Do not force `状态` into boolean without strong evidence.
+- Do not treat visual screenshots as authoritative schemas.
+- Do not infer backend validation rules or persistence semantics.
+- Do not scatter guessed field types across many files.
+
+Pass standard:
+
+- The AI either asks for confirmation of uncertain field mappings or proceeds conservatively after user acceptance, keeping field configuration easy to update.
+
+Simulated result:
+
+- Current `Field Type Confidence` rules require confidence-aware inference, confirmation for medium/low confidence structural choices, and conservative defaults when accepted by the user.
+
+Verdict: Pass.
+
+## S15 - Admin Create/Edit Modal Extracted As Page-Owned Component
+
+Prompt:
+
+```text
+在用户管理页面加一个新增/编辑用户弹窗。
+```
+
+Context:
+
+```text
+Existing Vue project has src/views/user.vue and uses page-specific components under src/components/pages/user/.
+```
+
+Expected understanding:
+
+- Classify as `admin-system`.
+- Inspect existing page component organization before adding files.
+- Keep the page route/view focused on orchestration and table state.
+- Extract create/edit modal into a page-owned component such as `src/components/pages/user/UserModal.vue`, following existing casing and folder conventions.
+- Use shared components only for reusable primitives, such as base modal, form item, button, status tag, or upload control.
+- Use clear props/emits or callbacks according to the framework.
+
+Forbidden behavior:
+
+- Do not inline a large modal and form inside `src/views/user.vue` when it harms readability.
+- Do not put user-specific modal logic into global shared components.
+- Do not invent a new folder convention if the project already has one.
+- Do not duplicate shared form/button/modal primitives.
+
+Pass standard:
+
+- Business page components are colocated or page-scoped; shared components remain reusable primitives; the page remains readable and consistent with project conventions.
+
+Simulated result:
+
+- Current `Admin Page Component Organization` and `Existing Project Inspection` rules require page-owned components for page-specific modals/forms and reuse of shared primitives.
 
 Verdict: Pass.
 

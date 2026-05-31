@@ -11,8 +11,9 @@ Use this before adding pages, components, routes, styles, or interaction states 
 5. Inspect shared components: buttons, cards, forms, tables, modals, drawers, toolbars, empty states, charts, icons, and feedback/toast primitives.
 6. Inspect style source of truth: tokens, CSS variables, preprocessor variables, Tailwind/UnoCSS/Panda config, CSS Modules, CSS-in-JS themes, component-library theme providers, and global styles.
 7. Inspect data and state conventions: stores, composables/hooks, query layer, mock data, fixtures, API clients, loading/error/empty state patterns, and local state style.
-8. Inspect naming and folder conventions: file casing, component naming, feature folders, test naming, style naming, and import aliases.
-9. Find at least one similar page or component before creating a new pattern. If none exists, use the smallest standard pattern from the classified product type.
+8. Inspect page-owned component conventions: colocated `components` folders, `components/pages/*`, feature modules, modal/drawer/form extraction patterns, and what the project treats as shared versus page-specific.
+9. Inspect naming and folder conventions: file casing, component naming, feature folders, test naming, style naming, and import aliases.
+10. Find at least one similar page or component before creating a new pattern. If none exists, use the smallest standard pattern from the classified product type.
 
 ## Product-Type Signals
 
@@ -45,6 +46,8 @@ When the user request is vague, infer the frontend intent from project context a
 - Existing state/query/mock patterns beat new ad hoc data handling.
 - Existing icon library beats manual SVGs or a new icon dependency.
 - Existing chart/animation/WebGL libraries beat adding another library.
+- Existing page-component organization beats new folder conventions.
+- Page-specific create/edit/detail modals, drawers, and forms should stay page-owned; shared components should stay genuinely reusable.
 
 ## When To Ask
 

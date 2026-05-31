@@ -53,7 +53,7 @@ Before running scaffold commands or creating files, check these gates:
    - `developer-portal`: docs, API reference, SDK, integration guide
 
 4. Decide the architecture source before choosing libraries:
-   - Existing project or reference folder: inspect it and follow its stack, routing, styling, state, UI library, and file conventions.
+   - Existing project or reference folder: inspect it and follow its stack, routing, styling, state, UI library, file conventions, and product-type patterns. Use `references/existing-project-inspection.md` for existing projects, especially when the user asks for a vague page or component addition.
    - User specified stack: respect it unless it conflicts with the existing project; if they only name a framework, complete the missing companion choices from `references/architecture-defaults.md`.
    - Empty folder plus long-lived app/framework request: ask one concise stack question with mainstream options.
    - Mixed long-lived product types, such as official website plus admin: stop and confirm app separation before scaffolding; if the user says to decide, use the split-app defaults in `references/architecture-defaults.md`.
@@ -135,6 +135,7 @@ Read only the relevant reference file after classifying the project:
 
 - `references/project-classifier.md`: use when the project type is ambiguous.
 - `references/architecture-defaults.md`: use when selecting a framework/library stack, especially for empty folders, large projects, non-frontend users, or "you decide" requests.
+- `references/existing-project-inspection.md`: use before adding pages/components to an existing project, especially when the request is vague and accuracy depends on current route, layout, component, style, or state conventions.
 - `references/marketing-site.md`: official websites, landing pages, product launch pages, Apple-like premium sites.
 - `references/admin-system.md`: management systems, CRUD, tables, permissions, forms, enterprise software.
 - `references/dashboard.md`: BI dashboards, monitoring, command centers, data-heavy overview pages.

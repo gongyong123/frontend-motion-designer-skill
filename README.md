@@ -50,6 +50,7 @@ The skill currently covers:
     ├── dashboard.md
     ├── developer-portal.md
     ├── digital-twin.md
+    ├── existing-project-inspection.md
     ├── library-selection.md
     ├── marketing-site.md
     ├── motion-patterns.md

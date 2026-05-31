@@ -1,0 +1,59 @@
+# Existing Project Inspection
+
+Use this before adding pages, components, routes, styles, or interaction states to an existing frontend project. The goal is to improve accuracy and style consistency when the user request is broad, incomplete, or uses generic words such as "page", "list", "card", "form", "dashboard", or "button".
+
+## Inspection Order
+
+1. Identify the app shape: monorepo, single app, nested app, docs site, package, or demo.
+2. Read `package.json` to identify framework, scripts, UI library, router, state, styling system, icons, charts, tests, linting, and formatting.
+3. Inspect the route/page layer: `src/router`, `src/routes`, `src/pages`, `src/views`, `app`, `pages`, `layouts`, or framework-specific equivalents.
+4. Inspect app shell and layout: root layout, sidebar/topbar, navigation config, route guards, page header patterns, breadcrumbs, tabs, and content width rules.
+5. Inspect shared components: buttons, cards, forms, tables, modals, drawers, toolbars, empty states, charts, icons, and feedback/toast primitives.
+6. Inspect style source of truth: tokens, CSS variables, preprocessor variables, Tailwind/UnoCSS/Panda config, CSS Modules, CSS-in-JS themes, component-library theme providers, and global styles.
+7. Inspect data and state conventions: stores, composables/hooks, query layer, mock data, fixtures, API clients, loading/error/empty state patterns, and local state style.
+8. Inspect naming and folder conventions: file casing, component naming, feature folders, test naming, style naming, and import aliases.
+9. Find at least one similar page or component before creating a new pattern. If none exists, use the smallest standard pattern from the classified product type.
+
+## Product-Type Signals
+
+Use the current product type to decide what "similar" means.
+
+- Marketing site: sections, hero structure, content blocks, CTA style, media treatment, scroll/motion style, responsive breakpoints, SEO/meta patterns, and visual asset handling.
+- Admin system: app shell, sidebar/topbar, route grouping, page header, toolbar, filter bar, data table, form, modal/drawer, tags, pagination, batch actions, and feedback states.
+- Dashboard: metric cards, chart panels, time range controls, legends, drill-down links, alert/status treatment, refresh state, and responsive chart layout.
+- Digital twin: canvas/WebGL owner, scene state, selected object state, overlay panels, camera controls, layer controls, object labels, alarm states, and performance fallbacks.
+- Tool/editor: canvas/work area, toolbar, inspector panel, selection state, undo/redo, save state, drag/drop patterns, keyboard shortcuts, and status feedback.
+- Developer portal: docs layout, navigation depth, code blocks, API reference patterns, versioning, search, copy buttons, callouts, and content typography.
+
+## Vague Request Defaults
+
+When the user request is vague, infer the frontend intent from project context and existing patterns.
+
+- "Add a list page" in an admin or product UI usually means a management table page with page header, filters, toolbar actions, table rows, row actions, pagination, loading, empty, error, and feedback states.
+- "Add a detail page" usually means a page header with back action, summary area, field groups, related panels/tabs, and secondary actions.
+- "Add a form page" usually means grouped fields, validation display, save/cancel actions, submitting state, dirty state when already present in the project, and success/error feedback.
+- "Add a card" means use the existing card/panel component or tokenized surface style; do not invent a new radius, shadow, or color treatment.
+- "Add a button" means use the existing button component or variant; do not hand-style a one-off button unless the project has no button primitive.
+- "Add a dashboard/overview" means follow existing metric/chart/panel density and responsive behavior; do not add marketing-style hero sections.
+
+## Consistency Rules
+
+- Existing project conventions beat defaults from this skill.
+- Existing component primitives beat newly written HTML/CSS.
+- Existing style tokens beat new hard-coded values.
+- Existing route/navigation patterns beat new route shapes.
+- Existing state/query/mock patterns beat new ad hoc data handling.
+- Existing icon library beats manual SVGs or a new icon dependency.
+- Existing chart/animation/WebGL libraries beat adding another library.
+
+## When To Ask
+
+Ask only when a missing decision affects integration or consistency:
+
+- route path or navigation group cannot be inferred;
+- multiple existing patterns conflict;
+- requested stack or style conflicts with the current project;
+- a global style change versus local customization is ambiguous;
+- adding a dependency would change project weight or maintenance.
+
+Do not ask for business rules that are outside frontend engineering. Use neutral mock data and placeholders when domain details are missing.

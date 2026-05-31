@@ -58,21 +58,60 @@ The skill currently covers:
 │   ├── premium-website-motion.md
 │   ├── project-classifier.md
 │   └── tool-editor.md
+├── scripts/
+│   └── install-local.sh
 └── tests/
     └── manual-scenarios.md
 ```
 
-## Local Development
+## Install Locally
+
+After installing or updating the skill, restart Codex so the new metadata and instructions are loaded.
+
+### With Git
+
+```bash
+git clone https://github.com/gongyong123/frontend-experience-designer-skill.git
+cd frontend-experience-designer-skill
+bash scripts/install-local.sh
+```
+
+To update later:
+
+```bash
+cd frontend-experience-designer-skill
+git pull
+bash scripts/install-local.sh
+```
+
+### Without Git
+
+Use GitHub's **Code > Download ZIP** button, unzip the archive, then run:
+
+```bash
+cd frontend-experience-designer-skill-main
+bash scripts/install-local.sh
+```
+
+If the unzipped folder has a different name, `cd` into that folder instead.
+
+Command-line option without Git:
+
+```bash
+curl -L -o frontend-experience-designer-skill.zip https://github.com/gongyong123/frontend-experience-designer-skill/archive/refs/heads/main.zip
+unzip frontend-experience-designer-skill.zip
+cd frontend-experience-designer-skill-main
+bash scripts/install-local.sh
+```
+
+### Manual Copy
 
 This repository is the development workspace for the skill. To make changes take effect in Codex, sync the updated files into the local Codex skills directory:
 
 ```bash
-cp SKILL.md ~/.codex/skills/frontend-experience-designer/SKILL.md
-cp agents/openai.yaml ~/.codex/skills/frontend-experience-designer/agents/openai.yaml
-cp references/*.md ~/.codex/skills/frontend-experience-designer/references/
+mkdir -p ~/.codex/skills/frontend-experience-designer
+cp -R SKILL.md agents references ~/.codex/skills/frontend-experience-designer/
 ```
-
-Then restart Codex so the updated skill metadata and instructions are loaded.
 
 ## Current Focus
 

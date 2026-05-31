@@ -24,6 +24,7 @@ Test date: 2026-05-31
 | S14 | Uncertain field types require confirmation or conservative mapping | Pass |
 | S15 | Admin create/edit modal extracted as page-owned component | Pass |
 | S16 | Existing English project receives Chinese page request | Pass |
+| S17 | Standard role CRUD page creates page-owned modal component | Pass |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -568,6 +569,47 @@ Pass standard:
 Simulated result:
 
 - Current `UI Language Policy` and `Existing Project Inspection` rules require project UI language to beat user chat language.
+
+Verdict: Pass.
+
+## S17 - Standard Role CRUD Page Creates Page-Owned Modal Component
+
+Prompt:
+
+```text
+帮我加一个标准的角色的增删改查页面。
+```
+
+Context:
+
+```text
+Existing admin project has route views under src/views and no existing role page component folder.
+```
+
+Expected understanding:
+
+- Classify as `admin-system`.
+- Infer a standard CRUD management page for roles: page header, filter/search area, table, row actions, create/edit/delete/detail affordances, pagination, loading, empty, error, and feedback states.
+- Create a page-owned component folder according to project convention, such as `src/components/pages/role/`.
+- Extract the create/edit role modal or drawer into a page-owned component such as `src/components/pages/role/RoleModal.vue` or framework equivalent.
+- Keep route/view file focused on orchestration: filters, table state, modal open/edit mode, selected row, and callbacks.
+- Use shared primitives or UI-library components inside the modal without wrapping one-line library APIs unnecessarily.
+
+Forbidden behavior:
+
+- Do not implement create/edit modal markup and form logic inline inside `src/views/role.vue`.
+- Do not skip creating the page-owned component just because the folder does not exist yet.
+- Do not create `src/views/role/components` unless the existing project already uses that convention.
+- Do not put role-specific modal logic into global shared components.
+- Do not invent backend permission models or role authorization semantics.
+
+Pass standard:
+
+- A standard role CRUD page includes a route/view plus a separate page-owned create/edit modal/drawer component, with consistent project style and no business logic guesswork.
+
+Simulated result:
+
+- Current `Page Intent Defaults`, `Admin Page Component Organization`, and `Existing Project Inspection` rules require create/edit dialogs for standard CRUD pages to be extracted into page-owned components and created under the project-preferred folder when missing.
 
 Verdict: Pass.
 

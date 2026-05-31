@@ -32,6 +32,7 @@ Use the current product type to decide what "similar" means.
 When the user request is vague, infer the frontend intent from project context and existing patterns.
 
 - "Add a list page" in an admin or product UI usually means a management table page with page header, filters, toolbar actions, table rows, row actions, pagination, loading, empty, error, and feedback states.
+- "Add a CRUD page" or "add/delete/edit/view page" in an admin UI means a management table page plus page-owned create/edit modal or drawer components; do not inline those form dialogs in the route/view file.
 - "Add a detail page" usually means a page header with back action, summary area, field groups, related panels/tabs, and secondary actions.
 - "Add a form page" usually means grouped fields, validation display, save/cancel actions, submitting state, dirty state when already present in the project, and success/error feedback.
 - "Add a card" means use the existing card/panel component or tokenized surface style; do not invent a new radius, shadow, or color treatment.
@@ -50,6 +51,7 @@ When the user request is vague, infer the frontend intent from project context a
 - Existing chart/animation/WebGL libraries beat adding another library.
 - Existing page-component organization beats new folder conventions.
 - Page-specific create/edit/detail modals, drawers, and forms should stay page-owned; shared components should stay genuinely reusable.
+- If no page-owned component folder exists for a new CRUD page, create the project-preferred page-owned folder, such as `src/components/pages/<feature>/`, before adding the modal/drawer component.
 - Do not wrap UI-library primitives into shared components unless the wrapper centralizes repeated project behavior or configuration.
 
 ## When To Ask

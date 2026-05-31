@@ -72,6 +72,29 @@ When a user asks for a broad admin page, map the wording to a standard frontend 
 
 For existing admin projects, find and follow similar pages before creating a new pattern. If no match exists, use these defaults conservatively and avoid adding business-specific logic that was not requested.
 
+## Field-Driven Admin Pages
+
+Use this when the user provides field information through a screenshot, uploaded image, table, spreadsheet, JSON, API sample, schema snippet, database column list, or plain text. The goal is to turn fields into a unified frontend admin page while respecting later interaction and design specifications.
+
+1. Extract a neutral field model first:
+   - field key or inferred key;
+   - display label;
+   - likely value type, such as text, number, amount, date, datetime, boolean, status, enum, tag, image, file, phone, email, URL, long text, or relation;
+   - whether the field looks suitable for table display, filtering, form input, detail view, or status/tag rendering.
+2. Preserve user-provided labels and ordering when reasonable. Normalize code identifiers to the project's naming style.
+3. If the source is an image or screenshot, infer only visible field information. Do not invent missing columns, hidden form sections, or business rules.
+4. Map fields to frontend surfaces:
+   - table columns: important identity, status, time, owner, amount/count, and concise descriptive fields;
+   - filters: searchable text, status/enum, date ranges, owner/category, and high-value fields visible in existing project patterns;
+   - form fields: visible editable fields with suitable controls, validation display, disabled/submitting states, and grouped layout when there are many fields;
+   - detail view: field groups, descriptions, status tags, timestamps, and related panels only when the existing project has such patterns;
+   - mock data: create neutral values matching the inferred value types.
+5. Apply later user-provided interaction and design specifications as higher priority than these defaults.
+6. In existing projects, reuse current table, filter, form, detail, modal/drawer, status tag, enum, upload, date picker, and validation patterns.
+7. If multiple field mappings are plausible and affect frontend structure, choose the smallest standard admin pattern. Ask only if the ambiguity blocks frontend implementation quality.
+
+Do not infer backend contracts, persistence semantics, permissions, approval flows, billing rules, real validation rules, or hidden domain logic from fields alone. Use frontend placeholders and mock data unless the user provides those requirements.
+
 ## Avoid
 
 - Big marketing heroes.

@@ -20,6 +20,7 @@ Test date: 2026-05-31
 | S10 | Collaboration mode changes after technical constraints appear | Pass |
 | S11 | Existing dashboard project with vague overview request | Pass |
 | S12 | Existing digital twin project with vague device interaction request | Pass |
+| S13 | Admin page from user-provided field screenshot or schema | Pass |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -401,6 +402,52 @@ Simulated result:
 - Current digital twin rules plus existing project inspection cover the main interpretation. This case would benefit from future deeper interaction specs, but the current understanding path is correct.
 
 Verdict: Pass, with future improvement area.
+
+## S13 - Admin Page From User-Provided Field Screenshot Or Schema
+
+Prompt:
+
+```text
+我上传了一张字段截图，帮我根据这些字段生成一个统一风格的后台管理页面。后续交互规范和设计规范按我补充的来。
+```
+
+Context:
+
+```text
+The user-provided image/table/schema contains fields such as orderNo, customerName, status, amount, owner, createdAt, updatedAt, remark.
+```
+
+Expected understanding:
+
+- Classify as `admin-system`.
+- Treat the screenshot/table/schema as frontend field input, not as complete business requirements.
+- Extract a neutral field model: key, label, likely value type, table/filter/form/detail suitability.
+- Map fields into a standard admin management page:
+  - identity/status/time/amount fields as table columns;
+  - text/status/date fields as filters when appropriate;
+  - editable fields as form controls with validation display and submitting states;
+  - detail view field groups when existing project patterns support them;
+  - mock data values matching inferred value types.
+- Apply later user-provided interaction and design specs with higher priority.
+- In existing projects, reuse current table, filter, form, modal/drawer, status tag, upload/date-picker, validation, and style patterns.
+
+Forbidden behavior:
+
+- Do not infer backend contracts from field names.
+- Do not invent permissions, approval flows, persistence semantics, billing rules, or hidden domain logic.
+- Do not add fields that are not visible or provided.
+- Do not ignore existing project UI/style conventions.
+- Do not generate a generic page that fails to reflect the provided fields.
+
+Pass standard:
+
+- The generated page structure reflects the provided fields, uses unified admin style and component patterns, and keeps business behavior as neutral frontend placeholders unless specified.
+
+Simulated result:
+
+- Current `Page Intent Inference` and `Field-Driven Admin Pages` rules instruct the AI to convert user-provided fields into table/filter/form/detail/mock structures while respecting later interaction and design specs and avoiding business inference.
+
+Verdict: Pass.
 
 ## Overall Result
 

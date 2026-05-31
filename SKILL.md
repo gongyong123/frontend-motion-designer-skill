@@ -123,6 +123,7 @@ Do not ask for a primary color unless brand fidelity is central to the request, 
 When the user asks to add a page with broad wording, infer the frontend page pattern from keywords and project context before implementing. Do not treat broad words literally if the project context implies a common product pattern.
 
 - Examples: `list page`, `management page`, `CRUD page`, `detail page`, `edit page`, `form page`, `settings page`, `log page`, `monitoring page`, `dashboard`, `overview`, `profile page`, `search page`.
+- If the user provides field information through an image, screenshot, table, JSON, spreadsheet, API sample, or text list, treat it as frontend field input. For admin systems, use `references/admin-system.md` to map fields into table columns, filters, forms, details, mock data, and states without inventing business rules.
 - In existing projects, search for similar pages first. Reuse their layout, routing style, navigation placement, components, table/form patterns, state handling, mock/API conventions, naming, spacing, and visual tokens.
 - If no similar page exists, use the smallest standard frontend pattern that satisfies the inferred page type. Keep it complete enough to feel usable, but do not invent business workflows.
 - A broad `list page` inside an admin or product-management context usually means a management table page with filters, actions, pagination, loading, empty, error, and feedback states. It is not a bare list and not an invented domain system.

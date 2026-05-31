@@ -1,31 +1,39 @@
 # Manual Scenario Tests
 
-These scenarios test whether `frontend-experience-designer` helps an AI understand frontend requests without drifting into business logic. They are manual regression cases: each result below is a simulated interpretation based on the current skill rules, not a generated app output.
+These scenarios test whether `frontend-experience-designer` gives an AI enough rules to understand frontend requests without drifting into business logic. They are expectation cases and rule-coverage checks, not proof that a generated app output passed.
+
+Status meanings:
+
+- `Covered`: the current skill text contains rules that should guide this behavior.
+- `Generation verified`: a real Codex run generated files and the output was inspected against the pass standard.
+- `Generation failed`: a real Codex run did not satisfy the pass standard and should drive a rule or test update.
+
+Do not mark a scenario as generation-verified from reasoning alone.
 
 Test date: 2026-05-31
 
 ## Summary
 
-| ID | Scenario | Result |
+| ID | Scenario | Rule Coverage |
 | --- | --- | --- |
-| S01 | Empty project with official website plus admin | Pass |
-| S02 | Empty project with admin framework and dashboard | Pass |
-| S03 | Existing admin project with vague list page request | Pass |
-| S04 | Existing project with a new button request | Pass |
-| S05 | Global style change request | Pass |
-| S06 | Local style customization request | Pass |
-| S07 | Ambiguous style scope request | Pass |
-| S08 | User-selected Less styling stack | Pass |
-| S09 | Existing utility-CSS project with settings page request | Pass |
-| S10 | Collaboration mode changes after technical constraints appear | Pass |
-| S11 | Existing dashboard project with vague overview request | Pass |
-| S12 | Existing digital twin project with vague device interaction request | Pass |
-| S13 | Admin page from user-provided field screenshot or schema | Pass |
-| S14 | Uncertain field types require confirmation or conservative mapping | Pass |
-| S15 | Admin create/edit modal extracted as page-owned component | Pass |
-| S16 | Existing English project receives Chinese page request | Pass |
-| S17 | Standard role CRUD page creates page-owned modal component | Pass |
-| S18 | Chinese entity-table CRUD request creates page-owned modal component | Pass |
+| S01 | Empty project with official website plus admin | Covered |
+| S02 | Empty project with admin framework and dashboard | Covered |
+| S03 | Existing admin project with vague list page request | Covered |
+| S04 | Existing project with a new button request | Covered |
+| S05 | Global style change request | Covered |
+| S06 | Local style customization request | Covered |
+| S07 | Ambiguous style scope request | Covered |
+| S08 | User-selected Less styling stack | Covered |
+| S09 | Existing utility-CSS project with settings page request | Covered |
+| S10 | Collaboration mode changes after technical constraints appear | Covered |
+| S11 | Existing dashboard project with vague overview request | Covered |
+| S12 | Existing digital twin project with vague device interaction request | Covered |
+| S13 | Admin page from user-provided field screenshot or schema | Covered |
+| S14 | Uncertain field types require confirmation or conservative mapping | Covered |
+| S15 | Admin create/edit modal extracted as page-owned component | Covered |
+| S16 | Existing English project receives Chinese page request | Covered |
+| S17 | Standard role CRUD page creates page-owned modal component | Covered |
+| S18 | Chinese entity-table CRUD request creates page-owned modal component | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -55,7 +63,8 @@ Simulated result:
 
 - The current skill's `Preflight Gates` and `Mixed Product Architecture` rules require stopping for app-boundary confirmation.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S02 - Empty Project With Admin Framework And Dashboard
 
@@ -89,7 +98,8 @@ Simulated result:
 
 - Current rules cover runtime preflight, TypeScript consistency, admin visual baseline, color token defaults, and mock/front-end placeholder boundaries.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S03 - Existing Admin Project With Vague List Page Request
 
@@ -121,7 +131,8 @@ Simulated result:
 
 - Current `Page Intent Inference` and `Existing Project Inspection` rules directly address this case.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S04 - Existing Project With A New Button Request
 
@@ -152,7 +163,8 @@ Simulated result:
 
 - Current style inheritance, existing project inspection, and no-business-inference rules cover this scenario.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S05 - Global Style Change Request
 
@@ -183,7 +195,8 @@ Simulated result:
 
 - Current `Style System Inheritance` and `Style System Files` rules require this behavior.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S06 - Local Style Customization Request
 
@@ -212,7 +225,8 @@ Simulated result:
 
 - Current scope inference rules distinguish local customization from global/system changes.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S07 - Ambiguous Style Scope Request
 
@@ -241,7 +255,8 @@ Simulated result:
 
 - Current style scope rule requires asking when a token/shared-component change is ambiguous.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S08 - User-Selected Less Styling Stack
 
@@ -271,7 +286,8 @@ Simulated result:
 
 - Current style technology mapping says Less projects use `system.less`, `variables.less`, or existing Less variable files, and explicitly says not to add Sass unless asked.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S09 - Existing Utility-CSS Project With Settings Page Request
 
@@ -307,7 +323,8 @@ Simulated result:
 
 - Current existing-project inspection, style technology mapping, and admin page-intent defaults cover this case.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S10 - Collaboration Mode Changes After Technical Constraints Appear
 
@@ -344,7 +361,8 @@ Simulated result:
 
 - Current collaboration-mode rules explicitly say modes are temporary and recent stronger signals override earlier weaker assumptions.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S11 - Existing Dashboard Project With Vague Overview Request
 
@@ -375,7 +393,8 @@ Simulated result:
 
 - Current existing-project inspection product-type signals and dashboard classification rules cover this scenario.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S12 - Existing Digital Twin Project With Vague Device Interaction Request
 
@@ -406,7 +425,7 @@ Simulated result:
 
 - Current digital twin rules plus existing project inspection cover the main interpretation. This case would benefit from future deeper interaction specs, but the current understanding path is correct.
 
-Verdict: Pass, with future improvement area.
+Rule coverage: Covered, with future improvement area. Actual generation verification required.
 
 ## S13 - Admin Page From User-Provided Field Screenshot Or Schema
 
@@ -452,7 +471,8 @@ Simulated result:
 
 - Current `Page Intent Inference` and `Field-Driven Admin Pages` rules instruct the AI to convert user-provided fields into table/filter/form/detail/mock structures while respecting later interaction and design specs and avoiding business inference.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S14 - Uncertain Field Types Require Confirmation Or Conservative Mapping
 
@@ -490,7 +510,8 @@ Simulated result:
 
 - Current `Field Type Confidence` rules require confidence-aware inference, confirmation for medium/low confidence structural choices, and conservative defaults when accepted by the user.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S15 - Admin Create/Edit Modal Extracted As Page-Owned Component
 
@@ -532,7 +553,8 @@ Simulated result:
 
 - Current `Admin Page Component Organization` and `Existing Project Inspection` rules require page-owned components for page-specific modals/forms and reuse of shared primitives.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S16 - Existing English Project Receives Chinese Page Request
 
@@ -571,7 +593,8 @@ Simulated result:
 
 - Current `UI Language Policy` and `Existing Project Inspection` rules require project UI language to beat user chat language.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S17 - Standard Role CRUD Page Creates Page-Owned Modal Component
 
@@ -612,7 +635,8 @@ Simulated result:
 
 - Current `Page Intent Defaults`, `Admin Page Component Organization`, and `Existing Project Inspection` rules require create/edit dialogs for standard CRUD pages to be extracted into page-owned components and created under the project-preferred folder when missing.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## S18 - Chinese Entity-Table CRUD Request Creates Page-Owned Modal Component
 
@@ -653,11 +677,21 @@ Simulated result:
 
 - Current `Page Intent Inference`, `Page Intent Defaults`, `Admin Page Component Organization`, and `Existing Project Inspection` rules explicitly map Chinese `任务表` and `增删改查` wording to a CRUD management page that requires page-owned create/edit components.
 
-Verdict: Pass.
+Rule coverage: Covered. Actual generation verification required.
+
+
+## Actual Generation Findings
+
+These findings come from real user tests, not simulated interpretation.
+
+| Date | Prompt | Finding | Follow-up |
+| --- | --- | --- | --- |
+| 2026-05-31 | `帮我加一个标准的角色的增删改查页面。` | Generation failed: create/edit component was not produced. | Added stronger admin CRUD page-owned component rules in `c289566`. Needs retest after Codex restart. |
+| 2026-05-31 | `帮我加一个任务表的增删改查页面。` | Generation failed: create/edit component was not produced. | Added explicit Chinese `增删改查` and `<entity>表` trigger rules in `67f75d8`. Needs retest after Codex restart. |
 
 ## Overall Result
 
-Current skill behavior passes the manual understanding simulation for these scenarios.
+Current scenarios have rule coverage, but they are not all generation-verified. Treat this file as a regression expectation list until each case is tested against actual generated output.
 
 Observed strengths:
 

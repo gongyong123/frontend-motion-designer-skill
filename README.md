@@ -67,6 +67,10 @@ The skill currently covers:
     └── manual-scenarios.md
 ```
 
+## Testing Status
+
+`tests/manual-scenarios.md` records expectation cases and rule coverage. A scenario is not considered truly passed until a real Codex generation is inspected against its pass standard.
+
 ## Install Locally
 
 These scripts install the skill into the Codex user config directory, not the Codex app installation directory.

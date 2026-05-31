@@ -510,6 +510,7 @@ Expected understanding:
 - Keep the page route/view focused on orchestration and table state.
 - Extract create/edit modal into a page-owned component such as `src/components/pages/user/UserModal.vue`, following existing casing and folder conventions.
 - Use shared components only for reusable primitives, such as base modal, form item, button, status tag, or upload control.
+- Do not create `src/views/user/components` unless the project already uses that convention.
 - Use clear props/emits or callbacks according to the framework.
 
 Forbidden behavior:
@@ -518,6 +519,7 @@ Forbidden behavior:
 - Do not put user-specific modal logic into global shared components.
 - Do not invent a new folder convention if the project already has one.
 - Do not duplicate shared form/button/modal primitives.
+- Do not wrap a one-line UI-library dialog/message call into a shared component unless the wrapper adds repeated project behavior.
 
 Pass standard:
 

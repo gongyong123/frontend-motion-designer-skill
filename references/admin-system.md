@@ -122,12 +122,23 @@ If the user confirms, says "先这样", "暂时不明确", or otherwise accepts 
 
 Keep admin pages maintainable by separating page-owned components from shared components.
 
-- Shared reusable primitives belong in the project's shared component area, such as `src/components`, `src/shared/components`, `components/ui`, or the existing equivalent. Examples: base buttons, cards, data tables, form items, empty states, status tags, upload controls, and common modals.
+- Shared reusable primitives belong in the project's shared component area, such as `src/components`, `src/shared/components`, `components/ui`, or the existing equivalent. Examples: base buttons, cards, data tables, form items, empty states, status tags, upload controls, and common layout primitives.
 - Business page components belong near the page or in a page-scoped components folder. Examples: user create/edit modal, order detail drawer, role assignment panel, product filter form, page-specific batch action bar.
-- For a page such as `src/views/user.vue`, prefer a colocated page component path that follows the project convention, such as `src/components/pages/user/UserModal.vue`, `src/views/user/components/UserModal.vue`, `src/pages/user/components/UserModal.tsx`, or the framework equivalent.
+- For a page such as `src/views/user.vue`, prefer a page-owned component path outside `views` when the project has no existing convention, such as `src/components/pages/user/UserModal.vue`, `src/components/pages/user/UserFilter.vue`, or the framework equivalent.
+- Avoid creating new `components` folders inside `views` by default. Use `src/views/user/components/UserModal.vue` only when the existing project already uses that convention.
 - Do not put page-specific modals, drawers, field forms, or table action panels into global shared components unless they are genuinely reused across multiple pages.
 - Do not keep large create/edit/detail modal code inline inside the page when it makes the page hard to scan. Extract it into a page-owned component and pass data/events through clear props/emits/callbacks according to the framework.
 - Existing project conventions beat these defaults. Follow current folder naming, casing, colocated component style, and import aliases.
+
+## Shared Component Decisions
+
+Create shared admin components only when they reduce real repeated work or centralize project-wide behavior. Do not wrap a UI library just to rename a one-line API.
+
+- Prefer direct UI-library calls when the project library already provides a simple, consistent primitive. For example, if Naive UI message, dialog, modal, form, or table usage is already standardized and concise, call it directly.
+- Create a shared wrapper/composable when the project needs repeated configuration, consistent copy, standard icons, unified sizing, analytics hooks, permission-aware disabled states, or standardized error/loading behavior.
+- Good shared candidates in admin systems can include confirm helpers, status tags, empty states, table shells, filter bars, page headers, and form section wrappers, but only when they are used across multiple pages or encode a project rule.
+- Keep business-specific modals and forms page-owned even if they use shared primitives internally.
+- Before adding a shared component, search for existing equivalents and follow their API style.
 
 ## Avoid
 

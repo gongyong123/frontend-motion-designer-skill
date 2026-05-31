@@ -34,6 +34,8 @@ Test date: 2026-05-31
 | S16 | Existing English project receives Chinese page request | Covered |
 | S17 | Standard role CRUD page creates page-owned modal component | Covered |
 | S18 | Chinese entity-table CRUD request creates page-owned modal component | Covered |
+| S19 | Dictionary CRUD request creates page-owned modal component | Covered |
+| S20 | Duplicated admin sidebar detected before adding page | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -679,6 +681,85 @@ Simulated result:
 
 Rule coverage: Covered. Actual generation verification required.
 
+## S19 - Dictionary CRUD Request Creates Page-Owned Modal Component
+
+Prompt:
+
+```text
+帮我增加一个字典的增删改查页面。
+```
+
+Context:
+
+```text
+Existing admin project has route views under src/views, page-owned components under src/components/pages, and a shared admin layout.
+```
+
+Expected understanding:
+
+- Classify as `admin-system`.
+- Treat `字典` plus `增删改查` as a standard dictionary management CRUD page.
+- Create a dictionary route/view following existing route and navigation conventions.
+- Extract create/edit dictionary modal, drawer, or form into a page-owned component such as `src/components/pages/dictionary/DictionaryModal.vue` or framework equivalent.
+- Keep route/view focused on filters, table data, selected row, modal mode, and callbacks.
+- Before finishing, inspect the changed files to confirm the create/edit UI is not inline in the route/view.
+
+Forbidden behavior:
+
+- Do not implement create/edit form dialog markup inline inside the dictionary route/view.
+- Do not skip component extraction because the user did not say `组件`.
+- Do not create a different CRUD architecture from existing pages.
+- Do not infer dictionary category business rules, permission rules, or backend persistence semantics.
+
+Pass standard:
+
+- Dictionary CRUD includes a route/view plus separate page-owned create/edit component, using existing app shell, navigation, style, and table/form patterns.
+
+Simulated result:
+
+- Current `Page Intent Inference`, `Page Intent Defaults`, `Admin Page Component Organization`, and delivery self-check rules explicitly map `字典` plus `增删改查` to CRUD and require component extraction.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S20 - Duplicated Admin Sidebar Detected Before Adding Page
+
+Prompt:
+
+```text
+帮我加一个任务表的增删改查页面。
+```
+
+Context:
+
+```text
+Existing admin project has sidebar/topbar/menu markup duplicated inside multiple src/views/*.vue files and no obvious central navigation config.
+```
+
+Expected understanding:
+
+- Detect duplicated app shell/navigation during existing project inspection.
+- Treat per-page sidebar duplication as an engineering smell.
+- Do not add another copied sidebar/menu to the new page.
+- Tell the user the current structure is inconsistent and ask whether to first extract a shared app shell/navigation config, or to add the page without changing navigation.
+- If approved, extract shared layout/navigation before adding the page; preserve visual behavior.
+
+Forbidden behavior:
+
+- Do not silently copy the sidebar/topbar/menu into the new route/view file.
+- Do not create a new isolated menu array for the new page.
+- Do not refactor the whole layout without telling the user when the change is broad.
+- Do not block on unrelated business questions.
+
+Pass standard:
+
+- The AI either centralizes navigation with user approval or avoids adding more duplication and clearly reports the structure issue.
+
+Simulated result:
+
+- Current `Existing Project Inspection` and `App Shell And Navigation Organization` rules require detecting duplicated menus and preventing another page-local menu copy.
+
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## Actual Generation Findings
 
@@ -688,6 +769,7 @@ These findings come from real user tests, not simulated interpretation.
 | --- | --- | --- | --- |
 | 2026-05-31 | `帮我加一个标准的角色的增删改查页面。` | Generation failed: create/edit component was not produced. | Added stronger admin CRUD page-owned component rules in `c289566`. Needs retest after Codex restart. |
 | 2026-05-31 | `帮我加一个任务表的增删改查页面。` | Generation failed: create/edit component was not produced. | Added explicit Chinese `增删改查` and `<entity>表` trigger rules in `67f75d8`. Needs retest after Codex restart. |
+| 2026-05-31 | `帮我增加一个字典的增删改查页面。` | Generation failed: create/edit component was not produced. Also found sidebar/menu duplicated per page in the generated project. | Added CRUD delivery self-check plus centralized app shell/navigation rules. Needs retest after Codex restart. |
 
 ## Overall Result
 

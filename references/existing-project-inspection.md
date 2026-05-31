@@ -32,7 +32,8 @@ Use the current product type to decide what "similar" means.
 When the user request is vague, infer the frontend intent from project context and existing patterns.
 
 - "Add a list page" in an admin or product UI usually means a management table page with page header, filters, toolbar actions, table rows, row actions, pagination, loading, empty, error, and feedback states.
-- "Add a CRUD page", "add/delete/edit/view page", `增删改查`, `新增/编辑`, `管理页面`, `列表页面`, `任务表`, or `<entity>表` in an admin UI means a management table page plus page-owned create/edit modal or drawer components; do not inline those form dialogs in the route/view file.
+- "Add a CRUD page", "add/delete/edit/view page", `增删改查`, `新增/编辑`, `管理页面`, `列表页面`, `任务表`, `字典`, `字典表`, or `<entity>表` in an admin UI means a management table page plus page-owned create/edit modal or drawer components; do not inline those form dialogs in the route/view file.
+- `字典`, `字典表`, or "dictionary CRUD" in an admin UI is also a standard CRUD management page unless the project clearly uses a different meaning.
 - "Add a detail page" usually means a page header with back action, summary area, field groups, related panels/tabs, and secondary actions.
 - "Add a form page" usually means grouped fields, validation display, save/cancel actions, submitting state, dirty state when already present in the project, and success/error feedback.
 - "Add a card" means use the existing card/panel component or tokenized surface style; do not invent a new radius, shadow, or color treatment.
@@ -45,6 +46,7 @@ When the user request is vague, infer the frontend intent from project context a
 - Existing component primitives beat newly written HTML/CSS.
 - Existing style tokens beat new hard-coded values.
 - Existing route/navigation patterns beat new route shapes.
+- Existing shared app shell and navigation config beat duplicated page-local menus.
 - Existing UI language and i18n patterns beat the user's chat language.
 - Existing state/query/mock patterns beat new ad hoc data handling.
 - Existing icon library beats manual SVGs or a new icon dependency.
@@ -53,6 +55,7 @@ When the user request is vague, infer the frontend intent from project context a
 - Page-specific create/edit/detail modals, drawers, and forms should stay page-owned; shared components should stay genuinely reusable.
 - If no page-owned component folder exists for a new CRUD page, create the project-preferred page-owned folder, such as `src/components/pages/<feature>/`, before adding the modal/drawer component.
 - For entity-table wording such as `任务表`, infer the feature name from the entity, then follow project naming and casing for both route/view and page-owned components.
+- Do not add duplicated sidebar/topbar/menu markup to a new route/view file. If current pages already duplicate menus and no central source exists, flag the structure before adding another menu copy and ask whether to extract a shared app shell/navigation config.
 - Do not wrap UI-library primitives into shared components unless the wrapper centralizes repeated project behavior or configuration.
 
 ## When To Ask

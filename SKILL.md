@@ -82,6 +82,8 @@ Before running scaffold commands or creating files, check these gates:
    - Motion supports comprehension or brand, not noise.
    - Text, controls, and data stay readable on desktop and mobile.
    - Reduced-motion and performance constraints are respected.
+   - Admin CRUD pages have page-owned create/edit modal, drawer, or form components instead of inline route/view form dialogs.
+   - App shell, sidebar, topbar, and navigation are centralized or follow the existing central source; new pages must not add another copy of the menu.
 
 ## Style System Inheritance
 
@@ -139,12 +141,13 @@ Do not ask for a primary color unless brand fidelity is central to the request, 
 
 When the user asks to add a page with broad wording, infer the frontend page pattern from keywords and project context before implementing. Do not treat broad words literally if the project context implies a common product pattern.
 
-- Examples: `list page`, `management page`, `CRUD page`, `detail page`, `edit page`, `form page`, `settings page`, `log page`, `monitoring page`, `dashboard`, `overview`, `profile page`, `search page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `任务表`, and `<entity>表`.
+- Examples: `list page`, `management page`, `CRUD page`, `detail page`, `edit page`, `form page`, `settings page`, `log page`, `monitoring page`, `dashboard`, `overview`, `profile page`, `search page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `任务表`, `字典`, `字典表`, and `<entity>表`.
 - If the user provides field information through an image, screenshot, table, JSON, spreadsheet, API sample, or text list, treat it as frontend field input. For admin systems, use `references/admin-system.md` to map fields into table columns, filters, forms, details, mock data, and states without inventing business rules.
 - In existing projects, search for similar pages first. Reuse their layout, routing style, navigation placement, components, table/form patterns, state handling, mock/API conventions, naming, spacing, and visual tokens.
 - If no similar page exists, use the smallest standard frontend pattern that satisfies the inferred page type. Keep it complete enough to feel usable, but do not invent business workflows.
 - A broad `list page` inside an admin or product-management context usually means a management table page with filters, actions, pagination, loading, empty, error, and feedback states. It is not a bare list and not an invented domain system.
-- In an admin context, Chinese phrases such as `增删改查`, `新增/编辑`, `管理页面`, `列表页面`, `任务表`, or `<entity>表` indicate a standard management/CRUD page. When create/edit UI is needed, follow `references/admin-system.md` and create page-owned modal/drawer/form components instead of writing them inline in the route/view file.
+- In an admin context, Chinese phrases such as `增删改查`, `新增/编辑`, `管理页面`, `列表页面`, `任务表`, `字典`, `字典表`, or `<entity>表` indicate a standard management/CRUD page. When create/edit UI is needed, follow `references/admin-system.md` and create page-owned modal/drawer/form components instead of writing them inline in the route/view file.
+- Before finishing any admin CRUD implementation, explicitly inspect the changed files and confirm the create/edit UI lives in page-owned component files and the route/view only orchestrates state. If not, fix it before reporting completion.
 - Ask only when the missing detail blocks frontend integration quality, such as route placement, navigation grouping, or conflict with existing project conventions.
 - Do not infer domain models, permission rules, approval flows, backend contracts, persistence semantics, billing logic, or authentication strategy. Use neutral mock data and frontend placeholders when business details are not provided.
 

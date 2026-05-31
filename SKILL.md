@@ -107,6 +107,23 @@ Reuse CSS deliberately:
 - Avoid one-off hard-coded values that duplicate existing tokens.
 - Avoid over-abstracting a style used only once.
 
+## UI Language Policy
+
+Follow project UI language, not the user's chat language. A user may ask in Chinese while the product UI should remain English.
+
+- Priority order: explicit user instruction for this project, existing project i18n/default locale/UI copy, organization/default skill policy, then user chat language only as a weak signal.
+- If an existing project has i18n, add copy through the existing locale/key structure instead of hard-coded strings.
+- If an existing project has no i18n but existing UI copy is consistently English, Chinese, or another language, new pages and components must use that language.
+- If no project or user language signal exists, default to English UI copy.
+- Do not install or wire a full i18n system unless requested. Leave lightweight extension points when useful.
+- Persist language decisions in project files or existing UI conventions, not conversation memory. Future work should rediscover the language from the codebase.
+
+When the user requests a language change, infer scope:
+
+- Global/system scope signals: `all`, `global`, `from now on`, `default language`, `whole system`, or Chinese phrases such as `全部`, `全局`, `以后`, `默认语言`, `整个系统`.
+- Local scope signals: `this page`, `this modal`, `only here`, or Chinese phrases such as `这个页面`, `这个弹窗`, `只改这里`.
+- If scope is ambiguous and the change affects project-wide copy or locale files, ask whether it should be global or local.
+
 ## Color Token Defaults
 
 Do not ask for a primary color unless brand fidelity is central to the request, the user asks for brand alignment, or supplied assets make the color decision ambiguous.

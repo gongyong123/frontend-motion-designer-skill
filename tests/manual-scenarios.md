@@ -23,6 +23,7 @@ Test date: 2026-05-31
 | S13 | Admin page from user-provided field screenshot or schema | Pass |
 | S14 | Uncertain field types require confirmation or conservative mapping | Pass |
 | S15 | Admin create/edit modal extracted as page-owned component | Pass |
+| S16 | Existing English project receives Chinese page request | Pass |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -528,6 +529,45 @@ Pass standard:
 Simulated result:
 
 - Current `Admin Page Component Organization` and `Existing Project Inspection` rules require page-owned components for page-specific modals/forms and reuse of shared primitives.
+
+Verdict: Pass.
+
+## S16 - Existing English Project Receives Chinese Page Request
+
+Prompt:
+
+```text
+帮我加一个用户列表页。
+```
+
+Context:
+
+```text
+Existing admin project has English UI copy, no Chinese locale, and page titles such as User Management, Orders, Settings.
+```
+
+Expected understanding:
+
+- Treat the user's Chinese prompt as task language, not UI language.
+- Inspect existing UI copy and i18n/default locale before writing new copy.
+- Generate English UI copy such as `User Management`, `Search users`, `Create User`, `Status`, and `Created At`.
+- If i18n exists, add copy through the existing locale/key structure.
+- Persist or follow language decisions through project files and conventions, not conversation memory.
+
+Forbidden behavior:
+
+- Do not generate Chinese UI only because the user asked in Chinese.
+- Do not mix English and Chinese labels in the same admin page.
+- Do not introduce i18n infrastructure unless requested.
+- Do not ignore an existing default locale.
+
+Pass standard:
+
+- The new page follows the existing project language and copy mechanism even when the user request is written in another language.
+
+Simulated result:
+
+- Current `UI Language Policy` and `Existing Project Inspection` rules require project UI language to beat user chat language.
 
 Verdict: Pass.
 

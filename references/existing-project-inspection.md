@@ -8,12 +8,13 @@ Use this before adding pages, components, routes, styles, or interaction states 
 2. Read `package.json` to identify framework, scripts, UI library, router, state, styling system, icons, charts, tests, linting, and formatting.
 3. Inspect the route/page layer: `src/router`, `src/routes`, `src/pages`, `src/views`, `app`, `pages`, `layouts`, or framework-specific equivalents.
 4. Inspect app shell and layout: root layout, sidebar/topbar, navigation config, route guards, page header patterns, breadcrumbs, tabs, and content width rules.
-5. Inspect shared components: buttons, cards, forms, tables, modals, drawers, toolbars, empty states, charts, icons, and feedback/toast primitives.
-6. Inspect style source of truth: tokens, CSS variables, preprocessor variables, Tailwind/UnoCSS/Panda config, CSS Modules, CSS-in-JS themes, component-library theme providers, and global styles.
-7. Inspect data and state conventions: stores, composables/hooks, query layer, mock data, fixtures, API clients, loading/error/empty state patterns, and local state style.
-8. Inspect page-owned component conventions: `components/pages/*`, feature modules, page-scoped component folders, modal/drawer/form extraction patterns, and what the project treats as shared versus page-specific. Avoid adding `views/*/components` unless the project already uses it.
-9. Inspect naming and folder conventions: file casing, component naming, feature folders, test naming, style naming, and import aliases.
-10. Find at least one similar page or component before creating a new pattern. If none exists, use the smallest standard pattern from the classified product type.
+5. Inspect UI language conventions: i18n setup, default locale, locale files, existing UI copy language, copy key naming, and whether text is hard-coded or localized.
+6. Inspect shared components: buttons, cards, forms, tables, modals, drawers, toolbars, empty states, charts, icons, and feedback/toast primitives.
+7. Inspect style source of truth: tokens, CSS variables, preprocessor variables, Tailwind/UnoCSS/Panda config, CSS Modules, CSS-in-JS themes, component-library theme providers, and global styles.
+8. Inspect data and state conventions: stores, composables/hooks, query layer, mock data, fixtures, API clients, loading/error/empty state patterns, and local state style.
+9. Inspect page-owned component conventions: `components/pages/*`, feature modules, page-scoped component folders, modal/drawer/form extraction patterns, and what the project treats as shared versus page-specific. Avoid adding `views/*/components` unless the project already uses it.
+10. Inspect naming and folder conventions: file casing, component naming, feature folders, test naming, style naming, and import aliases.
+11. Find at least one similar page or component before creating a new pattern. If none exists, use the smallest standard pattern from the classified product type.
 
 ## Product-Type Signals
 
@@ -43,6 +44,7 @@ When the user request is vague, infer the frontend intent from project context a
 - Existing component primitives beat newly written HTML/CSS.
 - Existing style tokens beat new hard-coded values.
 - Existing route/navigation patterns beat new route shapes.
+- Existing UI language and i18n patterns beat the user's chat language.
 - Existing state/query/mock patterns beat new ad hoc data handling.
 - Existing icon library beats manual SVGs or a new icon dependency.
 - Existing chart/animation/WebGL libraries beat adding another library.

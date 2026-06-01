@@ -48,6 +48,7 @@ Test date: 2026-05-31
 | S30 | Existing admin without column settings does not auto-inject it | Covered |
 | S31 | Empty admin scaffold defaults to Vue3 stack | Covered |
 | S32 | Admin CRUD create/edit defaults to modal, not drawer | Covered |
+| S33 | Admin generated page has basic responsive usability | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -1213,6 +1214,45 @@ Pass standard:
 Simulated result:
 
 - Current `Hard Completion Gates`, `Modal Versus Drawer Defaults`, and `Existing Project Inspection` rules make ordinary modal dialogs the default admin CRUD surface.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S33 - Admin Generated Page Has Basic Responsive Usability
+
+Prompt:
+
+```text
+帮我新增一个申请列表页面。
+```
+
+Context:
+
+```text
+Admin project. Detailed responsive interaction and design specifications are not available yet.
+```
+
+Expected understanding:
+
+- Generate the admin page with conservative basic responsiveness.
+- Ensure the page has no obvious global horizontal overflow, incoherent overlap, clipped controls, or squeezed button text.
+- Keep dense tables readable by letting the table region own horizontal overflow or by using existing table responsiveness.
+- Let filters, toolbar actions, cards, and form rows wrap or stack when width is tight.
+- Ensure modals fit within the viewport and can scroll internally when content is long.
+
+Forbidden behavior:
+
+- Do not claim completion after checking only one desktop width if the page visibly breaks on tablet or mobile widths.
+- Do not make the whole app shell scroll sideways because a table or toolbar is too wide.
+- Do not let button text overflow or overlap adjacent controls.
+- Do not invent a full mobile interaction system before design and interaction specs exist.
+
+Pass standard:
+
+- The generated page is basically usable at common desktop, tablet, and mobile widths, while leaving detailed responsive behavior for later design and interaction specs.
+
+Simulated result:
+
+- Current `Verify` and `Basic Responsive Usability` rules require basic responsive usability without locking in a final responsive design system.
 
 Rule coverage: Covered. Actual generation verification required.
 

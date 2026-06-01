@@ -45,6 +45,16 @@ When no brand system is provided, choose a restrained product-appropriate palett
 - Give tables and forms complete visual states: hover, selected, focused, disabled, loading, empty, error, success, and pagination where relevant.
 - If the first rendered screen reads as "black sidebar + gray background + white cards", revise the palette and shell before finishing.
 
+## Basic Responsive Usability
+
+Do not define a full responsive interaction system until the project has design and interaction specs, but every generated admin page must be basically usable across common widths.
+
+- Avoid obvious global horizontal overflow, incoherent element overlap, clipped form controls, and squeezed or unreadable button text.
+- Let dense data regions, especially tables, own their overflow instead of making the whole page scroll sideways.
+- Toolbars, filters, action groups, cards, and form rows may wrap or stack conservatively when width is tight.
+- Modals should fit within the viewport with sensible max width and inner scrolling when content is long.
+- Do not claim completion after checking only one desktop viewport if the layout visibly breaks at tablet or mobile widths.
+
 ## Motion Rules
 
 - Motion intensity should be low.

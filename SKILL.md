@@ -134,6 +134,7 @@ These are blocking rules. Do not report a frontend task as complete until every 
    - The layout helps the target user finish the job.
    - Motion supports comprehension or brand, not noise.
    - Text, controls, and data stay readable on desktop and mobile.
+   - Generated pages have basic responsive usability: no obvious global overflow, incoherent overlap, clipped controls, or squeezed button text at common desktop/tablet/mobile widths.
    - Reduced-motion and performance constraints are respected.
    - Admin CRUD pages have page-owned create/edit modal components by default instead of inline route/view form dialogs; drawers are used only when explicitly requested or already established for the same interaction.
    - App shell, sidebar, topbar/header, optional footer, and navigation are centralized or follow the existing central source; new pages must not add another copy of the menu.

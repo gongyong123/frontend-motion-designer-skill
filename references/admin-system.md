@@ -64,7 +64,7 @@ When no brand system is provided, choose a restrained product-appropriate palett
 
 When a user asks for a broad admin page, map the wording to a standard frontend pattern before building.
 
-- `list page`, `management page`, `CRUD page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `字典`, `字典表`, `<entity>表`: page header, toolbar, filter/search area, data table, primary action, row actions, pagination, loading state, empty state, error state, and feedback messages. Standard CRUD pages with create/edit actions must extract the create/edit modal or drawer into a page-owned component.
+- `list page`, `management page`, `CRUD page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `客户管理`, `<entity>管理`, `字典`, `字典表`, `<entity>表`: page header, toolbar, filter/search area, data table, primary action, row actions, pagination, loading state, empty state, error state, and feedback messages. Standard CRUD pages with create/edit actions must extract the create/edit modal or drawer into a page-owned component.
 - `detail page`: page header with back action, summary area, key fields, related panels/tabs, activity/status area, and clear secondary actions.
 - `edit page`, `create page`, `form page`: grouped form sections, validation states, save/cancel actions, dirty/submitting states, and success/error feedback.
 - `settings page`: grouped settings panels, inline help text, toggles/selects/inputs, save state, and reset/cancel behavior when relevant.
@@ -129,7 +129,7 @@ Keep admin pages maintainable by separating page-owned components from shared co
 - Avoid creating new `components` folders inside `views` by default. Use `src/views/user/components/UserModal.vue` only when the existing project already uses that convention.
 - Do not put page-specific modals, drawers, field forms, or table action panels into global shared components unless they are genuinely reused across multiple pages.
 - For standard CRUD pages, do not implement create/edit/detail modal or drawer markup and form logic inline inside the route/view file. Extract it into a page-owned component and pass data/events through clear props/emits/callbacks according to the framework.
-- This extraction is required even when the user only says `增删改查`, `新增/编辑`, `列表页面`, `管理页面`, `任务表`, `字典`, `字典表`, or another `<entity>表` phrase and does not explicitly mention "modal", "drawer", or "component".
+- This extraction is required even when the user only says `CRUD`, `增删改查`, `新增/编辑`, `列表页面`, `管理页面`, `客户管理`, `<entity>管理`, `任务表`, `字典`, `字典表`, or another `<entity>表` phrase and does not explicitly mention "modal", "drawer", or "component".
 - For entity-table wording such as `任务表` or `字典表`, infer the feature entity from the wording, such as `task` or `dictionary`, then create the page-owned folder and component using the project's naming style, for example `src/components/pages/task/TaskModal.vue`, `src/components/pages/dictionary/DictionaryModal.vue`, or the framework equivalent.
 - The route/view file should orchestrate page state, filters, table data, and modal open/edit mode; the page-owned modal/drawer component should own form layout, validation display, submit/cancel UI, and local form state.
 - Existing project conventions beat these defaults. Follow current folder naming, casing, colocated component style, and import aliases.
@@ -145,6 +145,7 @@ Admin layout chrome must be centralized.
 - If the requested change requires touching navigation and no central navigation source exists, pause and tell the user the current structure is inconsistent. Ask whether to first extract a shared app shell/navigation config, or to add the page without modifying navigation.
 - If the user approves the refactor, extract the app shell first, keep route content separate, and preserve existing visual behavior before adding new page-specific work.
 - Delivery self-check: after adding an admin page, verify exactly where the menu entry lives and whether sidebar/topbar markup was duplicated. Fix duplication before finishing when the change is safely local; otherwise report the issue and ask for the refactor decision.
+- Never update every page's sidebar/menu manually to add one new navigation item. That is a sign the layout is incorrectly duplicated and should be centralized first.
 
 ## Shared Component Decisions
 

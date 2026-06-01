@@ -36,6 +36,7 @@ Test date: 2026-05-31
 | S18 | Chinese entity-table CRUD request creates page-owned modal component | Covered |
 | S19 | Dictionary CRUD request creates page-owned modal component | Covered |
 | S20 | Duplicated admin sidebar detected before adding page | Covered |
+| S21 | Customer management CRUD request cannot complete with inline forms | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -760,6 +761,46 @@ Simulated result:
 
 Rule coverage: Covered. Actual generation verification required.
 
+## S21 - Customer Management CRUD Request Cannot Complete With Inline Forms
+
+Prompt:
+
+```text
+帮我增加一个客户管理的crud页面。
+```
+
+Context:
+
+```text
+Existing admin project has route views under src/views. The current implementation risk is putting list, create form, edit form, modal markup, and form state into one CustomersView file.
+```
+
+Expected understanding:
+
+- Classify as `admin-system`.
+- Treat `客户管理` plus `crud` as a standard customer management CRUD page.
+- Create a route/view such as `src/views/CustomersView.vue` or framework equivalent for page orchestration only.
+- Create a page-owned create/edit component such as `src/components/pages/customer/CustomerModal.vue` or framework equivalent.
+- Use the page-owned component for create/edit form layout, validation display, submit/cancel UI, and local form state.
+- Inspect changed files before finishing. If create/edit form/modal code is inline in the route/view, refactor it before claiming completion.
+
+Forbidden behavior:
+
+- Do not put list, filters, table, create/edit modal, form fields, form state, submit logic, and delete UI all in one route/view file.
+- Do not claim success only because `npm run build` passes or browser CRUD interactions work.
+- Do not update each page's sidebar/menu manually to add the customer menu item.
+- Do not continue a duplicated sidebar/topbar/menu pattern.
+
+Pass standard:
+
+- Completion requires separate page-owned create/edit component files and centralized navigation behavior or an explicit user decision about fixing duplicated navigation first.
+
+Simulated result:
+
+- Current `Hard Completion Gates`, `Page Intent Inference`, `Admin Page Component Organization`, and `App Shell And Navigation Organization` rules block reporting completion if the route/view owns inline CRUD forms or if navigation is updated page by page.
+
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## Actual Generation Findings
 
@@ -770,6 +811,7 @@ These findings come from real user tests, not simulated interpretation.
 | 2026-05-31 | `帮我加一个标准的角色的增删改查页面。` | Generation failed: create/edit component was not produced. | Added stronger admin CRUD page-owned component rules in `c289566`. Needs retest after Codex restart. |
 | 2026-05-31 | `帮我加一个任务表的增删改查页面。` | Generation failed: create/edit component was not produced. | Added explicit Chinese `增删改查` and `<entity>表` trigger rules in `67f75d8`. Needs retest after Codex restart. |
 | 2026-05-31 | `帮我增加一个字典的增删改查页面。` | Generation failed: create/edit component was not produced. Also found sidebar/menu duplicated per page in the generated project. | Added CRUD delivery self-check plus centralized app shell/navigation rules. Needs retest after Codex restart. |
+| 2026-06-01 | `帮我增加一个客户管理的crud页面。` | Generation failed: created `CustomersView.vue` with CRUD behavior but no page-owned create/edit component, and updated sidebars page by page. | Promoted CRUD/component and app-shell rules into hard completion gates in `SKILL.md`. Needs retest after Codex restart. |
 
 ## Overall Result
 

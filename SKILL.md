@@ -37,6 +37,18 @@ Before running scaffold commands or creating files, check these gates:
 5. Before scaffolding, installing dependencies, or running a modern frontend framework, check whether Node.js and a package manager are available with `node -v` and the relevant package-manager command.
 6. If Node.js is missing, do not silently install it. Explain that modern frontend tooling requires Node.js, then ask whether to install Node.js, use an available bundled/session runtime if appropriate, or build a static HTML/CSS/JS demo instead.
 7. Installing Node.js or changing machine-level developer tools requires explicit user approval. A bundled/session runtime can help run the current task, but do not imply that it installs Node.js on the user's system.
+8. Before adding a page to an existing admin system, inspect whether app shell/navigation is centralized. If sidebar, topbar, or menu markup is duplicated across route/view files and no central navigation source exists, stop before editing and tell the user the structure is not frontend-engineering friendly. Ask whether to extract a shared app shell/navigation config first. Do not add another copied menu.
+
+## Hard Completion Gates
+
+These are blocking rules. Do not report a frontend task as complete until every relevant gate passes.
+
+- Admin CRUD pages must include a route/view plus page-owned create/edit UI component files. A single route/view file containing the full list, create form, edit form, modal/drawer markup, and form state is not complete.
+- For Vue-like structures, acceptable defaults are `src/views/<Entity>View.vue` plus `src/components/pages/<entity>/<Entity>Modal.vue` or the existing framework equivalent. For React/Next/Svelte/etc., use the same separation in that stack's component conventions.
+- The route/view may own table state, filters, selected row, and modal mode. The page-owned component must own create/edit form layout, validation display, submit/cancel UI, and local form state.
+- If app shell/navigation is duplicated per page, do not continue that pattern. Either refactor to a shared shell/navigation source with user approval, or add the page without duplicating menu markup and clearly report the structural issue.
+- Updating each page's sidebar/menu one by one is a failure. Navigation entries must come from a shared layout, route meta, menu config, or existing central source.
+- A build passing and browser interactions working do not override these engineering gates. If the generated code violates them, fix the structure before claiming completion.
 
 ## Core Workflow
 
@@ -141,12 +153,12 @@ Do not ask for a primary color unless brand fidelity is central to the request, 
 
 When the user asks to add a page with broad wording, infer the frontend page pattern from keywords and project context before implementing. Do not treat broad words literally if the project context implies a common product pattern.
 
-- Examples: `list page`, `management page`, `CRUD page`, `detail page`, `edit page`, `form page`, `settings page`, `log page`, `monitoring page`, `dashboard`, `overview`, `profile page`, `search page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `任务表`, `字典`, `字典表`, and `<entity>表`.
+- Examples: `list page`, `management page`, `CRUD page`, `detail page`, `edit page`, `form page`, `settings page`, `log page`, `monitoring page`, `dashboard`, `overview`, `profile page`, `search page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `客户管理`, `<entity>管理`, `任务表`, `字典`, `字典表`, and `<entity>表`.
 - If the user provides field information through an image, screenshot, table, JSON, spreadsheet, API sample, or text list, treat it as frontend field input. For admin systems, use `references/admin-system.md` to map fields into table columns, filters, forms, details, mock data, and states without inventing business rules.
 - In existing projects, search for similar pages first. Reuse their layout, routing style, navigation placement, components, table/form patterns, state handling, mock/API conventions, naming, spacing, and visual tokens.
 - If no similar page exists, use the smallest standard frontend pattern that satisfies the inferred page type. Keep it complete enough to feel usable, but do not invent business workflows.
 - A broad `list page` inside an admin or product-management context usually means a management table page with filters, actions, pagination, loading, empty, error, and feedback states. It is not a bare list and not an invented domain system.
-- In an admin context, Chinese phrases such as `增删改查`, `新增/编辑`, `管理页面`, `列表页面`, `任务表`, `字典`, `字典表`, or `<entity>表` indicate a standard management/CRUD page. When create/edit UI is needed, follow `references/admin-system.md` and create page-owned modal/drawer/form components instead of writing them inline in the route/view file.
+- In an admin context, Chinese phrases such as `增删改查`, `CRUD`, `新增/编辑`, `管理页面`, `列表页面`, `客户管理`, `<entity>管理`, `任务表`, `字典`, `字典表`, or `<entity>表` indicate a standard management/CRUD page. When create/edit UI is needed, follow `references/admin-system.md` and create page-owned modal/drawer/form components instead of writing them inline in the route/view file.
 - Before finishing any admin CRUD implementation, explicitly inspect the changed files and confirm the create/edit UI lives in page-owned component files and the route/view only orchestrates state. If not, fix it before reporting completion.
 - Ask only when the missing detail blocks frontend integration quality, such as route placement, navigation grouping, or conflict with existing project conventions.
 - Do not infer domain models, permission rules, approval flows, backend contracts, persistence semantics, billing logic, or authentication strategy. Use neutral mock data and frontend placeholders when business details are not provided.

@@ -32,7 +32,7 @@ Use the current product type to decide what "similar" means.
 When the user request is vague, infer the frontend intent from project context and existing patterns.
 
 - "Add a list page" in an admin or product UI usually means a management table page with page header, filters, toolbar actions, table rows, row actions, pagination, loading, empty, error, and feedback states.
-- "Add a CRUD page", "add/delete/edit/view page", `增删改查`, `新增/编辑`, `管理页面`, `列表页面`, `任务表`, `字典`, `字典表`, or `<entity>表` in an admin UI means a management table page plus page-owned create/edit modal or drawer components; do not inline those form dialogs in the route/view file.
+- "Add a CRUD page", "add/delete/edit/view page", `CRUD`, `增删改查`, `新增/编辑`, `管理页面`, `列表页面`, `客户管理`, `<entity>管理`, `任务表`, `字典`, `字典表`, or `<entity>表` in an admin UI means a management table page plus page-owned create/edit modal or drawer components; do not inline those form dialogs in the route/view file.
 - `字典`, `字典表`, or "dictionary CRUD" in an admin UI is also a standard CRUD management page unless the project clearly uses a different meaning.
 - "Add a detail page" usually means a page header with back action, summary area, field groups, related panels/tabs, and secondary actions.
 - "Add a form page" usually means grouped fields, validation display, save/cancel actions, submitting state, dirty state when already present in the project, and success/error feedback.

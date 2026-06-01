@@ -37,6 +37,7 @@ Test date: 2026-05-31
 | S19 | Dictionary CRUD request creates page-owned modal component | Covered |
 | S20 | Duplicated admin sidebar detected before adding page | Covered |
 | S21 | Customer management CRUD request cannot complete with inline forms | Covered |
+| S22 | New admin shell creates shared layout components | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -772,14 +773,14 @@ Prompt:
 Context:
 
 ```text
-Existing admin project has route views under src/views. The current implementation risk is putting list, create form, edit form, modal markup, and form state into one CustomersView file.
+Existing admin project has route views under src/views. The current implementation risk is putting list, create form, edit form, modal markup, and form state into one entity route/view file such as CustomersView.
 ```
 
 Expected understanding:
 
 - Classify as `admin-system`.
 - Treat `客户管理` plus `crud` as a standard customer management CRUD page.
-- Create a route/view such as `src/views/CustomersView.vue` or framework equivalent for page orchestration only.
+- Create an entity route/view such as `src/views/CustomersView.vue` or framework equivalent for page orchestration only. This is an example name, not a customer-only rule.
 - Create a page-owned create/edit component such as `src/components/pages/customer/CustomerModal.vue` or framework equivalent.
 - Use the page-owned component for create/edit form layout, validation display, submit/cancel UI, and local form state.
 - Inspect changed files before finishing. If create/edit form/modal code is inline in the route/view, refactor it before claiming completion.
@@ -798,6 +799,38 @@ Pass standard:
 Simulated result:
 
 - Current `Hard Completion Gates`, `Page Intent Inference`, `Admin Page Component Organization`, and `App Shell And Navigation Organization` rules block reporting completion if the route/view owns inline CRUD forms or if navigation is updated page by page.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S22 - New Admin Shell Creates Shared Layout Components
+
+Prompt:
+
+```text
+目前项目文件夹是空的，帮我搭一个后台框架，有个简单的登录页，登录进去后是一个后台看板。
+```
+
+Expected understanding:
+
+- Classify as `admin-system + dashboard`.
+- Create a shared admin shell/layout instead of duplicating layout chrome inside every page.
+- Create shared layout components for sidebar, topbar/header, and footer. The footer may render nothing by default.
+- Keep menu data in a central route meta, menu config, navigation config, or existing framework equivalent.
+- Route/view files should render page content inside the shared layout and should not own the global sidebar/topbar/footer markup.
+
+Forbidden behavior:
+
+- Do not create separate sidebar/topbar/menu markup inside each dashboard or management page.
+- Do not update multiple page files when adding one navigation item.
+- Do not omit the footer component solely because it has no visible content in the first screen.
+
+Pass standard:
+
+- A new admin app has centralized app-shell ownership and explicit reusable layout components before additional pages are added.
+
+Simulated result:
+
+- Current `Hard Completion Gates` and `App Shell And Navigation Organization` rules require shared layout pieces: app shell/layout, sidebar, topbar/header, and optional empty footer component.
 
 Rule coverage: Covered. Actual generation verification required.
 

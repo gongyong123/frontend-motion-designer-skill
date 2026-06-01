@@ -21,7 +21,7 @@ Goal: help users complete repeated operational tasks quickly and accurately.
 - Use dense but organized information.
 - Prioritize tables, filters, tabs, sidebars, forms, batch actions, and clear state.
 - Keep navigation stable and predictable.
-- Maintain one app shell. Sidebar, topbar, navigation items, route groups, breadcrumbs, and layout chrome should be owned by a shared layout/config, not duplicated inside every page.
+- Maintain one app shell. Sidebar, topbar/header, footer placeholder, navigation items, route groups, breadcrumbs, and layout chrome should be owned by shared layout/components/config, not duplicated inside every page.
 - Use compact typography and consistent spacing.
 - Cards are for repeated items or panels, not decorative page sections.
 - Admin systems must look like modern operational software, not legacy admin templates.
@@ -139,8 +139,9 @@ Keep admin pages maintainable by separating page-owned components from shared co
 Admin layout chrome must be centralized.
 
 - Prefer a shared app layout such as `src/layouts/AdminLayout.*`, `src/components/layout/AppShell.*`, framework `layouts/`, or the existing equivalent.
+- In new admin management projects, create explicit shared layout pieces by default: `AdminLayout` or `AppShell`, `Sidebar`, `Topbar` or `Header`, and `Footer`. The footer can be an empty/no-op component when the current UI does not need visible footer content.
 - Prefer a single navigation source such as route meta, `src/router`, `src/config/menu`, `src/navigation`, or an existing sidebar config. Adding a page should update that source instead of copying sidebar markup.
-- A route/page file should render page content, not duplicate the full sidebar, topbar, account menu, or global navigation.
+- A route/page file should render page content, not duplicate the full sidebar, topbar/header, footer, account menu, or global navigation.
 - If an existing project has sidebar/menu markup repeated in multiple page files, treat it as an engineering smell. Do not add another duplicate.
 - If the requested change requires touching navigation and no central navigation source exists, pause and tell the user the current structure is inconsistent. Ask whether to first extract a shared app shell/navigation config, or to add the page without modifying navigation.
 - If the user approves the refactor, extract the app shell first, keep route content separate, and preserve existing visual behavior before adding new page-specific work.

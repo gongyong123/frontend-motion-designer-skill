@@ -7,7 +7,7 @@ Use this before adding pages, components, routes, styles, or interaction states 
 1. Identify the app shape: monorepo, single app, nested app, docs site, package, or demo.
 2. Read `package.json` to identify framework, scripts, UI library, router, state, styling system, icons, charts, tests, linting, and formatting.
 3. Inspect the route/page layer: `src/router`, `src/routes`, `src/pages`, `src/views`, `app`, `pages`, `layouts`, or framework-specific equivalents.
-4. Inspect app shell and layout: root layout, sidebar/topbar, navigation config, route guards, page header patterns, breadcrumbs, tabs, and content width rules.
+4. Inspect app shell and layout: root layout, sidebar, topbar/header, footer placeholder, navigation config, route guards, page header patterns, breadcrumbs, tabs, and content width rules.
 5. Inspect UI language conventions: i18n setup, default locale, locale files, existing UI copy language, copy key naming, and whether text is hard-coded or localized.
 6. Inspect shared components: buttons, cards, forms, tables, modals, drawers, toolbars, empty states, charts, icons, and feedback/toast primitives.
 7. Inspect style source of truth: tokens, CSS variables, preprocessor variables, Tailwind/UnoCSS/Panda config, CSS Modules, CSS-in-JS themes, component-library theme providers, and global styles.
@@ -55,7 +55,7 @@ When the user request is vague, infer the frontend intent from project context a
 - Page-specific create/edit/detail modals, drawers, and forms should stay page-owned; shared components should stay genuinely reusable.
 - If no page-owned component folder exists for a new CRUD page, create the project-preferred page-owned folder, such as `src/components/pages/<feature>/`, before adding the modal/drawer component.
 - For entity-table wording such as `任务表`, infer the feature name from the entity, then follow project naming and casing for both route/view and page-owned components.
-- Do not add duplicated sidebar/topbar/menu markup to a new route/view file. If current pages already duplicate menus and no central source exists, flag the structure before adding another menu copy and ask whether to extract a shared app shell/navigation config.
+- Do not add duplicated sidebar/topbar/header/footer/menu markup to a new route/view file. If current pages already duplicate menus and no central source exists, flag the structure before adding another menu copy and ask whether to extract shared app shell components and navigation config.
 - Do not wrap UI-library primitives into shared components unless the wrapper centralizes repeated project behavior or configuration.
 
 ## When To Ask

@@ -43,11 +43,12 @@ Before running scaffold commands or creating files, check these gates:
 
 These are blocking rules. Do not report a frontend task as complete until every relevant gate passes.
 
-- Admin CRUD pages must include a route/view plus page-owned create/edit UI component files. A single route/view file containing the full list, create form, edit form, modal/drawer markup, and form state is not complete.
+- Admin CRUD pages must include a route/view plus page-owned create/edit UI component files. A single entity route/view file, such as `<Entity>View.*`, containing the full list, create form, edit form, modal/drawer markup, and form state is not complete.
 - For Vue-like structures, acceptable defaults are `src/views/<Entity>View.vue` plus `src/components/pages/<entity>/<Entity>Modal.vue` or the existing framework equivalent. For React/Next/Svelte/etc., use the same separation in that stack's component conventions.
 - The route/view may own table state, filters, selected row, and modal mode. The page-owned component must own create/edit form layout, validation display, submit/cancel UI, and local form state.
 - If app shell/navigation is duplicated per page, do not continue that pattern. Either refactor to a shared shell/navigation source with user approval, or add the page without duplicating menu markup and clearly report the structural issue.
 - Updating each page's sidebar/menu one by one is a failure. Navigation entries must come from a shared layout, route meta, menu config, or existing central source.
+- Admin management projects should have shared layout components by default: an app shell/layout, a sidebar component, a topbar/header component, and a footer component. The footer component may render nothing by default, but should exist as a shared extension point when scaffolding a new admin shell.
 - A build passing and browser interactions working do not override these engineering gates. If the generated code violates them, fix the structure before claiming completion.
 
 ## Core Workflow
@@ -95,7 +96,7 @@ These are blocking rules. Do not report a frontend task as complete until every 
    - Text, controls, and data stay readable on desktop and mobile.
    - Reduced-motion and performance constraints are respected.
    - Admin CRUD pages have page-owned create/edit modal, drawer, or form components instead of inline route/view form dialogs.
-   - App shell, sidebar, topbar, and navigation are centralized or follow the existing central source; new pages must not add another copy of the menu.
+   - App shell, sidebar, topbar/header, optional footer, and navigation are centralized or follow the existing central source; new pages must not add another copy of the menu.
 
 ## Style System Inheritance
 

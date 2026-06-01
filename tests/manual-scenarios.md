@@ -43,6 +43,7 @@ Test date: 2026-05-31
 | S25 | Admin engineering checker blocks all-in-one CRUD output | Covered |
 | S26 | Existing admin project auto-audits before first CRUD change | Covered |
 | S27 | Failed pre-edit audit blocks CRUD file edits | Covered |
+| S28 | Empty admin scaffold from Chinese prompt defaults to English UI | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -1025,6 +1026,43 @@ Pass standard:
 Simulated result:
 
 - Current `Existing Admin Project Audit Gate` and `--pre-edit` checker mode make failed audit a pre-edit blocker rather than a post-implementation warning.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S28 - Empty Admin Scaffold From Chinese Prompt Defaults To English UI
+
+Prompt:
+
+```text
+目前项目文件夹是空的，帮我搭一个后台框架，有个简单登录页，登录后是后台看板，随便造点数据并跑起来。
+```
+
+Context:
+
+```text
+Empty project. User writes the request in Chinese but does not specify product UI language.
+```
+
+Expected understanding:
+
+- Classify as `admin-system + dashboard`.
+- Treat Chinese as the task/chat language, not as an explicit UI-language requirement.
+- Generate English UI copy by default, such as `Login`, `Dashboard`, `Overview`, `Users`, `Orders`, `Search`, `Create`, `Status`, and `Sign out`.
+- Keep copy centralized or locale-ready where practical, but do not install a full i18n system unless requested.
+
+Forbidden behavior:
+
+- Do not generate Chinese UI labels only because the user asked in Chinese.
+- Do not mix Chinese and English labels in the initial admin shell.
+- Do not ask for UI language unless brand/product language is a blocking requirement.
+
+Pass standard:
+
+- Empty admin scaffolding uses English UI copy unless the user explicitly asks for Chinese or another UI language.
+
+Simulated result:
+
+- Current `Critical Admin Engineering Rules`, `UI Language Policy`, and `Admin System` rules make English the default UI language for empty admin projects without explicit language instructions.
 
 Rule coverage: Covered. Actual generation verification required.
 

@@ -13,6 +13,7 @@ This skill exists to help mixed-role teams, especially backend or full-stack dev
 
 For backend/admin management systems, engineering structure is part of the deliverable, not a polish task.
 
+- For new empty admin projects, default UI copy to English unless the user explicitly asks for another UI language. The user's chat language is not enough to choose UI language.
 - In an existing admin project, default to an engineering audit before the first page/CRUD/layout change in the current conversation. Do not wait for the user to ask for the audit.
 - Any admin CRUD request, including `CRUD`, `crud`, `增删改查`, `管理`, `<entity>管理`, `<entity>表`, `员工表`, `客户管理`, `定时任务`, or similar wording, must follow the hard completion gates below.
 - Do not implement another all-in-one route/view file for a CRUD page. The route/view must orchestrate; create/edit UI must be in page-owned component files.
@@ -164,6 +165,7 @@ Reuse CSS deliberately:
 Follow project UI language, not the user's chat language. A user may ask in Chinese while the product UI should remain English.
 
 - Priority order: explicit user instruction for this project, existing project i18n/default locale/UI copy, organization/default skill policy, then user chat language only as a weak signal.
+- For empty projects, Chinese or other non-English chat text does not count as an explicit UI-language instruction. Default generated UI copy to English unless the user says the product UI should use Chinese or another language.
 - If an existing project has i18n, add copy through the existing locale/key structure instead of hard-coded strings.
 - If an existing project has no i18n but existing UI copy is consistently English, Chinese, or another language, new pages and components must use that language.
 - If no project or user language signal exists, default to English UI copy.

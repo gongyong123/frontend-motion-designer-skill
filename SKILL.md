@@ -13,6 +13,7 @@ This skill exists to help mixed-role teams, especially backend or full-stack dev
 
 For backend/admin management systems, engineering structure is part of the deliverable, not a polish task.
 
+- For new empty admin projects, default to `Vue3 + Vite + TypeScript + Sass + Tailwind CSS + Naive UI + Pinia + Vue Router` unless the user specifies another stack. Do not choose React by default for admin scaffolding.
 - For new empty admin projects, default UI copy to English unless the user explicitly asks for another UI language. The user's chat language is not enough to choose UI language.
 - In an existing admin project, default to an engineering audit before the first page/CRUD/layout change in the current conversation. Do not wait for the user to ask for the audit.
 - Any admin CRUD request, including `CRUD`, `crud`, `增删改查`, `管理`, `<entity>管理`, `<entity>表`, `员工表`, `客户管理`, `定时任务`, or similar wording, must follow the hard completion gates below.
@@ -79,8 +80,9 @@ Use this automatically for existing admin projects before the first page, CRUD, 
 
 These are blocking rules. Do not report a frontend task as complete until every relevant gate passes.
 
-- Admin CRUD pages must include a route/view plus page-owned create/edit UI component files. A single entity route/view file, such as `<Entity>View.*`, containing the full list, create form, edit form, modal/drawer markup, and form state is not complete.
+- Admin CRUD pages must include a route/view plus page-owned create/edit UI component files. A single entity route/view file, such as `<Entity>View.*`, containing the full list, create form, edit form, modal markup, and form state is not complete.
 - For Vue-like structures, acceptable defaults are `src/views/<Entity>View.vue` plus `src/components/pages/<entity>/<Entity>Modal.vue` or the existing framework equivalent. For React/Next/Svelte/etc., use the same separation in that stack's component conventions.
+- For admin create/edit/confirm/detail-light interactions, default to a normal modal dialog. Treat Chinese `弹窗` as an ordinary modal, not a drawer. Use a drawer only when the user explicitly asks for `抽屉`, `侧边`, `side panel`, or when the existing project consistently uses drawers for the same interaction.
 - The route/view may own table state, filters, selected row, and modal mode. The page-owned component must own create/edit form layout, validation display, submit/cancel UI, and local form state.
 - If app shell, layout chrome, common UI, or navigation is duplicated per page, do not continue that pattern. Either refactor to shared shell/common components with user approval, or add the page without duplicating common UI markup and clearly report the structural issue.
 - Updating each page's shared UI or navigation one by one is a failure. Cross-page UI must come from shared components, a shared layout, route meta, menu config, or existing central source.
@@ -106,7 +108,7 @@ These are blocking rules. Do not report a frontend task as complete until every 
 4. Decide the architecture source before choosing libraries:
    - Existing project or reference folder: inspect it and follow its stack, routing, styling, state, UI library, file conventions, and product-type patterns. Use `references/existing-project-inspection.md` for existing projects, especially when the user asks for a vague page or component addition.
    - User specified stack: respect it unless it conflicts with the existing project; if they only name a framework, complete the missing companion choices from `references/architecture-defaults.md`.
-   - Empty folder plus long-lived app/framework request: ask one concise stack question with mainstream options.
+   - Empty folder plus long-lived app/framework request: use the classified product default when the request matches a known product type; for admin systems, default to Vue3/Vite/TypeScript/Sass/Tailwind/Naive UI/Pinia/Vue Router unless the user specifies another stack. Ask a stack question only when the product type is unclear or the stack choice is genuinely blocking.
    - Mixed long-lived product types, such as official website plus admin: stop and confirm app separation before scaffolding; if the user says to decide, use the split-app defaults in `references/architecture-defaults.md`.
    - Empty folder plus simple test/demo page: take the shortest path, usually vanilla HTML/CSS/JS.
    - User says "you decide", "anything is fine", or "I don't know frontend": use the organization defaults in `references/architecture-defaults.md`.
@@ -133,7 +135,7 @@ These are blocking rules. Do not report a frontend task as complete until every 
    - Motion supports comprehension or brand, not noise.
    - Text, controls, and data stay readable on desktop and mobile.
    - Reduced-motion and performance constraints are respected.
-   - Admin CRUD pages have page-owned create/edit modal, drawer, or form components instead of inline route/view form dialogs.
+   - Admin CRUD pages have page-owned create/edit modal components by default instead of inline route/view form dialogs; drawers are used only when explicitly requested or already established for the same interaction.
    - App shell, sidebar, topbar/header, optional footer, and navigation are centralized or follow the existing central source; new pages must not add another copy of the menu.
 
 ## Style System Inheritance
@@ -198,7 +200,7 @@ When the user asks to add a page with broad wording, infer the frontend page pat
 - In existing projects, search for similar pages first. Reuse their layout, routing style, navigation placement, components, table/form patterns, state handling, mock/API conventions, naming, spacing, and visual tokens.
 - If no similar page exists, use the smallest standard frontend pattern that satisfies the inferred page type. Keep it complete enough to feel usable, but do not invent business workflows.
 - A broad `list page` inside an admin or product-management context usually means a management table page with filters, actions, pagination, loading, empty, error, and feedback states. It is not a bare list and not an invented domain system.
-- In an admin context, Chinese phrases such as `增删改查`, `CRUD`, `新增/编辑`, `管理页面`, `列表页面`, `客户管理`, `<entity>管理`, `任务表`, `字典`, `字典表`, or `<entity>表` indicate a standard management/CRUD page. When create/edit UI is needed, follow `references/admin-system.md` and create page-owned modal/drawer/form components instead of writing them inline in the route/view file.
+- In an admin context, Chinese phrases such as `增删改查`, `CRUD`, `新增/编辑`, `管理页面`, `列表页面`, `客户管理`, `<entity>管理`, `任务表`, `字典`, `字典表`, or `<entity>表` indicate a standard management/CRUD page. When create/edit UI is needed, follow `references/admin-system.md` and create page-owned modal components by default instead of writing them inline in the route/view file.
 - Before finishing any admin CRUD implementation, explicitly inspect the changed files and confirm the create/edit UI lives in page-owned component files and the route/view only orchestrates state. If not, fix it before reporting completion.
 - Ask only when the missing detail blocks frontend integration quality, such as route placement, navigation grouping, or conflict with existing project conventions.
 - Do not infer domain models, permission rules, approval flows, backend contracts, persistence semantics, billing logic, or authentication strategy. Use neutral mock data and frontend placeholders when business details are not provided.

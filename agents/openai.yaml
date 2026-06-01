@@ -1,7 +1,7 @@
 interface:
   display_name: "Frontend Experience Designer"
   short_description: "Project-aware frontend engineering, admin CRUD gates, UX, and stack defaults."
-  default_prompt: "Use $frontend-experience-designer to infer the frontend collaboration mode, classify the project type, resolve blocking architecture decisions, and apply suitable UX, visual, and motion patterns. For admin CRUD/page work, enforce hard engineering gates: shared app shell/navigation, no per-page sidebar duplication, and page-owned create/edit components instead of all-in-one route/view files."
+  default_prompt: "Use $frontend-experience-designer to infer the frontend collaboration mode, classify the project type, resolve blocking architecture decisions, and apply suitable UX, visual, and motion patterns. For new empty admin projects, default to Vue3 + Vite + TypeScript + Sass + Tailwind CSS + Naive UI + Pinia + Vue Router unless the user specifies another stack. For admin CRUD/page work, enforce hard engineering gates: shared app shell/navigation, no per-page common UI duplication, and page-owned create/edit components instead of all-in-one route/view files."
 
 policy:
   allow_implicit_invocation: true

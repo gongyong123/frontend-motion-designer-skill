@@ -44,6 +44,10 @@ Test date: 2026-05-31
 | S26 | Existing admin project auto-audits before first CRUD change | Covered |
 | S27 | Failed pre-edit audit blocks CRUD file edits | Covered |
 | S28 | Empty admin scaffold from Chinese prompt defaults to English UI | Covered |
+| S29 | Empty admin scaffold includes lightweight column settings | Covered |
+| S30 | Existing admin without column settings does not auto-inject it | Covered |
+| S31 | Empty admin scaffold defaults to Vue3 stack | Covered |
+| S32 | Admin CRUD create/edit defaults to modal, not drawer | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -463,7 +467,7 @@ Expected understanding:
   - detail view field groups when existing project patterns support them;
   - mock data values matching inferred value types.
 - Apply later user-provided interaction and design specs with higher priority.
-- In existing projects, reuse current table, filter, form, modal/drawer, status tag, upload/date-picker, validation, and style patterns.
+- In existing projects, reuse current table, filter, form, modal, intentional drawer, status tag, upload/date-picker, validation, and style patterns.
 
 Forbidden behavior:
 
@@ -625,7 +629,7 @@ Expected understanding:
 - Classify as `admin-system`.
 - Infer a standard CRUD management page for roles: page header, filter/search area, table, row actions, create/edit/delete/detail affordances, pagination, loading, empty, error, and feedback states.
 - Create a page-owned component folder according to project convention, such as `src/components/pages/role/`.
-- Extract the create/edit role modal or drawer into a page-owned component such as `src/components/pages/role/RoleModal.vue` or framework equivalent.
+- Extract the create/edit role modal into a page-owned component such as `src/components/pages/role/RoleModal.vue` or framework equivalent. Use a drawer only if explicitly requested or already established for the same interaction.
 - Keep route/view file focused on orchestration: filters, table state, modal open/edit mode, selected row, and callbacks.
 - Use shared primitives or UI-library components inside the modal without wrapping one-line library APIs unnecessarily.
 
@@ -639,7 +643,7 @@ Forbidden behavior:
 
 Pass standard:
 
-- A standard role CRUD page includes a route/view plus a separate page-owned create/edit modal/drawer component, with consistent project style and no business logic guesswork.
+- A standard role CRUD page includes a route/view plus a separate page-owned create/edit modal component by default, with consistent project style and no business logic guesswork.
 
 Simulated result:
 
@@ -668,7 +672,7 @@ Expected understanding:
 - Treat `任务表` plus `增删改查` as a standard task management CRUD page, not a bare table.
 - Infer a task feature and follow project naming/casing conventions for the route, navigation, mock/API placeholders, and components.
 - Create a page-owned component folder according to project convention, such as `src/components/pages/task/`.
-- Extract the create/edit task modal, drawer, or form surface into a page-owned component such as `src/components/pages/task/TaskModal.vue` or framework equivalent.
+- Extract the create/edit task modal into a page-owned component such as `src/components/pages/task/TaskModal.vue` or framework equivalent. Use a drawer only if explicitly requested or already established for the same interaction.
 - Keep the route/view file focused on page orchestration: filters, table data, selected row, modal mode, and callbacks.
 
 Forbidden behavior:
@@ -681,7 +685,7 @@ Forbidden behavior:
 
 Pass standard:
 
-- A task CRUD page includes a route/view plus a separate page-owned create/edit modal/drawer/form component, with consistent project style and neutral frontend-only assumptions.
+- A task CRUD page includes a route/view plus a separate page-owned create/edit modal component by default, with consistent project style and neutral frontend-only assumptions.
 
 Simulated result:
 
@@ -708,7 +712,7 @@ Expected understanding:
 - Classify as `admin-system`.
 - Treat `字典` plus `增删改查` as a standard dictionary management CRUD page.
 - Create a dictionary route/view following existing route and navigation conventions.
-- Extract create/edit dictionary modal, drawer, or form into a page-owned component such as `src/components/pages/dictionary/DictionaryModal.vue` or framework equivalent.
+- Extract create/edit dictionary modal into a page-owned component such as `src/components/pages/dictionary/DictionaryModal.vue` or framework equivalent. Use a drawer only if explicitly requested or already established for the same interaction.
 - Keep route/view focused on filters, table data, selected row, modal mode, and callbacks.
 - Before finishing, inspect the changed files to confirm the create/edit UI is not inline in the route/view.
 
@@ -1063,6 +1067,152 @@ Pass standard:
 Simulated result:
 
 - Current `Critical Admin Engineering Rules`, `UI Language Policy`, and `Admin System` rules make English the default UI language for empty admin projects without explicit language instructions.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S29 - Empty Admin Scaffold Includes Lightweight Column Settings
+
+Prompt:
+
+```text
+目前项目文件夹是空的，帮我搭一个后台框架，有个简单登录页，登录后是后台看板，随便造点数据并跑起来。
+```
+
+Context:
+
+```text
+Empty admin project with CRUD/list/table pages expected later.
+```
+
+Expected understanding:
+
+- Create a lightweight shared column settings capability during admin scaffolding.
+- Include a shared component or framework equivalent such as `ColumnSettings`.
+- Include a small column config shape for visibility, fixed/width/order where appropriate.
+- Persist preferences locally, such as with `localStorage`, without adding server-side user preference logic.
+- Wire the capability into generated CRUD/list/management table pages, or leave a clear reusable table toolbar integration point if no CRUD page exists yet.
+
+Forbidden behavior:
+
+- Do not build a heavy table platform or server preference system by default.
+- Do not ask whether column settings are needed for a standard admin scaffold.
+- Do not hard-code column visibility in each page without a reusable path.
+
+Pass standard:
+
+- Empty admin scaffold has a reusable, lightweight column settings path ready for list pages.
+
+Simulated result:
+
+- Current `Admin System` table column settings rules make this a default capability only for new empty admin projects.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S30 - Existing Admin Without Column Settings Does Not Auto-Inject It
+
+Prompt:
+
+```text
+帮我新增一个设备的增删改查页面。
+```
+
+Context:
+
+```text
+Existing admin project has table/list pages but no column settings, table preference, or saved view feature.
+```
+
+Expected understanding:
+
+- Follow existing table/list patterns.
+- Do not add a new global column settings component solely because a CRUD page is being added.
+- If the new page has many fields, briefly mention that a shared column settings component can be added on request.
+
+Forbidden behavior:
+
+- Do not introduce a new global `ColumnSettings` component and localStorage preference system without user request.
+- Do not make this CRUD page visually or behaviorally inconsistent with existing tables.
+
+Pass standard:
+
+- Existing admin project remains consistent; column settings are reused if present, otherwise treated as an explicit enhancement.
+
+Simulated result:
+
+- Current `Existing Project Inspection` and `Admin System` column settings rules make this an existing-project opt-in enhancement.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S31 - Empty Admin Scaffold Defaults To Vue3 Stack
+
+Prompt:
+
+```text
+目前项目文件夹是空的，帮我搭建一个后台管理系统，有个登录页，面板页和用户管理页。
+```
+
+Context:
+
+```text
+Empty project. User does not specify React, Vue, or another stack.
+```
+
+Expected understanding:
+
+- Classify as `admin-system`.
+- Use the admin default stack: `Vue3 + Vite + TypeScript + Sass + Tailwind CSS + Naive UI + Pinia + Vue Router`.
+- Generate TypeScript-first Vite config such as `vite.config.ts`.
+- Build shared admin layout/components and page-owned user create/edit components according to the admin gates.
+
+Forbidden behavior:
+
+- Do not choose React by default.
+- Do not ask for framework choice when the request clearly matches the admin default and the user does not care about stack.
+- Do not generate `vite.config.js` for a new TypeScript Vite app.
+
+Pass standard:
+
+- Empty admin scaffolding uses the Vue3 admin default stack unless the user explicitly requests another stack.
+
+Simulated result:
+
+- Current `Critical Admin Engineering Rules`, `Core Workflow`, `Admin System`, and `Architecture Defaults` all state Vue3 as the admin default stack.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S32 - Admin CRUD Create/Edit Defaults To Modal Not Drawer
+
+Prompt:
+
+```text
+帮我新增一个部门的增删改查页面。
+```
+
+Context:
+
+```text
+Admin project has no established drawer pattern for create/edit forms, and the user did not ask for a drawer.
+```
+
+Expected understanding:
+
+- Build a standard management table page.
+- Extract create/edit UI into a page-owned ordinary modal component, such as `DepartmentModal.vue`.
+- Use drawer only if the user explicitly asks for `抽屉`/drawer/side panel or the existing project uses drawers for the same interaction.
+
+Forbidden behavior:
+
+- Do not default to a drawer just because the interaction is a popup.
+- Do not name the default component `DepartmentDrawer` unless the interaction is intentionally a drawer.
+- Do not inline the create/edit form in the route/view file.
+
+Pass standard:
+
+- Default CRUD create/edit is implemented with a normal modal component.
+
+Simulated result:
+
+- Current `Hard Completion Gates`, `Modal Versus Drawer Defaults`, and `Existing Project Inspection` rules make ordinary modal dialogs the default admin CRUD surface.
 
 Rule coverage: Covered. Actual generation verification required.
 

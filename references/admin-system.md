@@ -14,6 +14,7 @@ Goal: help users complete repeated operational tasks quickly and accurately.
 - Follow the UI language policy from `SKILL.md`: existing project language first, explicit user project language next, default to English when no project or explicit UI-language signal exists. In an empty admin project, a Chinese chat prompt alone should still generate English UI copy.
 - Leave an i18n extension point, such as centralized copy keys or a locale-ready structure, but do not install or wire a full i18n system by default.
 - Leave theme switching extension points, such as CSS variables, theme tokens, and a theme store shape, but do not build a full skin marketplace unless requested.
+- For new empty admin projects, include a lightweight reusable table column settings capability by default. Keep it small: a shared `ColumnSettings` component or framework equivalent, a column visibility/fixed/width config shape, and local persistence such as `localStorage`. Do not build a heavy table platform.
 - Keep future UI designer rules easy to apply by avoiding hard-coded one-off visual values scattered across pages.
 
 ## Visual Rules
@@ -47,7 +48,7 @@ When no brand system is provided, choose a restrained product-appropriate palett
 ## Motion Rules
 
 - Motion intensity should be low.
-- Use fast feedback: hover, active, selection, loading, drawer/modal open, row expansion.
+- Use fast feedback: hover, active, selection, loading, modal open, drawer open when explicitly used, row expansion.
 - Typical duration: 120-220ms.
 - Use skeletons, inline spinners, optimistic feedback, and clear disabled states.
 - Keep layout stable; hover must not shift table columns or toolbar positions.
@@ -56,7 +57,7 @@ When no brand system is provided, choose a restrained product-appropriate palett
 
 - Filter bar with clear active chips.
 - Table rows with subtle hover and selected state.
-- Modal/drawer fade + slight scale or slide.
+- Modal fade + slight scale; drawer slide only when a drawer is explicitly requested or already established.
 - Form validation with clear inline messages.
 - Empty state with one primary action.
 
@@ -64,7 +65,7 @@ When no brand system is provided, choose a restrained product-appropriate palett
 
 When a user asks for a broad admin page, map the wording to a standard frontend pattern before building.
 
-- `list page`, `management page`, `CRUD page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `客户管理`, `<entity>管理`, `字典`, `字典表`, `<entity>表`: page header, toolbar, filter/search area, data table, primary action, row actions, pagination, loading state, empty state, error state, and feedback messages. Standard CRUD pages with create/edit actions must extract the create/edit modal or drawer into a page-owned component.
+- `list page`, `management page`, `CRUD page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `客户管理`, `<entity>管理`, `字典`, `字典表`, `<entity>表`: page header, toolbar, filter/search area, data table, primary action, row actions, pagination, loading state, empty state, error state, and feedback messages. Standard CRUD pages with create/edit actions must extract the create/edit modal into a page-owned component unless the user or existing project explicitly calls for a drawer.
 - `detail page`: page header with back action, summary area, key fields, related panels/tabs, activity/status area, and clear secondary actions.
 - `edit page`, `create page`, `form page`: grouped form sections, validation states, save/cancel actions, dirty/submitting states, and success/error feedback.
 - `settings page`: grouped settings panels, inline help text, toggles/selects/inputs, save state, and reset/cancel behavior when relevant.
@@ -93,7 +94,7 @@ Use this when the user provides field information through a screenshot, uploaded
    - detail view: field groups, descriptions, status tags, timestamps, and related panels only when the existing project has such patterns;
    - mock data: create neutral values matching the inferred value types.
 5. Apply later user-provided interaction and design specifications as higher priority than these defaults.
-6. In existing projects, reuse current table, filter, form, detail, modal/drawer, status tag, enum, upload, date picker, and validation patterns.
+6. In existing projects, reuse current table, filter, form, detail, modal, intentional drawer, status tag, enum, upload, date picker, and validation patterns.
 7. If multiple field mappings are plausible and affect frontend structure, choose the smallest standard admin pattern. Ask only if the ambiguity blocks frontend implementation quality.
 
 Do not infer backend contracts, persistence semantics, permissions, approval flows, billing rules, real validation rules, or hidden domain logic from fields alone. Use frontend placeholders and mock data unless the user provides those requirements.
@@ -126,16 +127,25 @@ If the user confirms, says "先这样", "暂时不明确", or otherwise accepts 
 Keep admin pages maintainable by separating page-owned components from shared components.
 
 - Shared reusable primitives belong in the project's shared component area, such as `src/components`, `src/shared/components`, `components/ui`, or the existing equivalent. Examples: base buttons, cards, data tables, form items, empty states, status tags, upload controls, and common layout primitives.
-- Business page components belong near the page or in a page-scoped components folder. Examples: user create/edit modal, order detail drawer, role assignment panel, product filter form, page-specific batch action bar.
+- Business page components belong near the page or in a page-scoped components folder. Examples: user create/edit modal, order detail drawer when intentionally used, role assignment panel, product filter form, page-specific batch action bar.
 - For a page such as `src/views/user.vue`, prefer a page-owned component path outside `views` when the project has no existing convention, such as `src/components/pages/user/UserModal.vue`, `src/components/pages/user/UserFilter.vue`, or the framework equivalent. If the page-owned folder does not exist, create it.
 - Avoid creating new `components` folders inside `views` by default. Use `src/views/user/components/UserModal.vue` only when the existing project already uses that convention.
-- Do not put page-specific modals, drawers, field forms, or table action panels into global shared components unless they are genuinely reused across multiple pages.
-- For standard CRUD pages, do not implement create/edit/detail modal or drawer markup and form logic inline inside the route/view file. Extract it into a page-owned component and pass data/events through clear props/emits/callbacks according to the framework.
+- Do not put page-specific modals, intentionally used drawers, field forms, or table action panels into global shared components unless they are genuinely reused across multiple pages.
+- For standard CRUD pages, do not implement create/edit/detail modal markup and form logic inline inside the route/view file. Extract it into a page-owned component and pass data/events through clear props/emits/callbacks according to the framework.
 - This extraction is required even when the user only says `CRUD`, `增删改查`, `新增/编辑`, `列表页面`, `管理页面`, `客户管理`, `<entity>管理`, `任务表`, `字典`, `字典表`, or another `<entity>表` phrase and does not explicitly mention "modal", "drawer", or "component".
 - For entity-table wording such as `任务表` or `字典表`, infer the feature entity from the wording, such as `task` or `dictionary`, then create the page-owned folder and component using the project's naming style, for example `src/components/pages/task/TaskModal.vue`, `src/components/pages/dictionary/DictionaryModal.vue`, or the framework equivalent.
-- The route/view file should orchestrate page state, filters, table data, and modal open/edit mode; the page-owned modal/drawer component should own form layout, validation display, submit/cancel UI, and local form state.
+- The route/view file should orchestrate page state, filters, table data, and modal open/edit mode; the page-owned modal component should own form layout, validation display, submit/cancel UI, and local form state.
 - Existing project conventions beat these defaults. Follow current folder naming, casing, colocated component style, and import aliases.
 - Existing project conventions do not beat hard engineering gates. If the current admin pages are all-in-one route/view CRUD files, use this request as the moment to stop the pattern and introduce the page-owned component structure or ask for a normalization pass.
+
+## Modal Versus Drawer Defaults
+
+Use ordinary modal dialogs by default in admin systems.
+
+- Without special instructions, create/edit/confirm/detail-light interactions should use a normal modal dialog, not a drawer.
+- Use a drawer only when the user asks for `drawer`, `side panel`, `侧边栏`, `侧滑`, or `抽屉`, when the existing project consistently uses drawers for the same interaction, or when the surface is a long contextual detail panel that benefits from preserving table context.
+- Do not choose drawers merely because the request says `弹窗`; in Chinese admin usage, `弹窗` defaults to a normal modal.
+- Name default CRUD page-owned components accordingly, such as `UserModal.vue`, `TaskModal.vue`, or `DictionaryModal.vue`; use `*Drawer` only when the interaction is intentionally a drawer.
 
 ## App Shell And Navigation Organization
 
@@ -160,6 +170,16 @@ Create shared admin components only when they reduce real repeated work or centr
 - Good shared candidates in admin systems can include confirm helpers, status tags, empty states, table shells, filter bars, page headers, and form section wrappers, but only when they are used across multiple pages or encode a project rule.
 - Keep business-specific modals and forms page-owned even if they use shared primitives internally.
 - Before adding a shared component, search for existing equivalents and follow their API style.
+
+## Table Column Settings
+
+Column visibility and ordering are common admin list ergonomics, but they should be introduced at the right scope.
+
+- Empty admin project scaffolding: create a lightweight shared column settings component and persistence helper by default, then wire it into CRUD/list/management table pages.
+- Existing admin project with a column settings or table preference capability: reuse the existing component, composable, store, or table-library feature.
+- Existing admin project without this capability: do not add a new global column settings system just because the user asks for one CRUD/list page. Follow the existing table style. If the table has many fields or the feature would clearly help, mention that a reusable column settings component can be added on request.
+- If the user asks for column show/hide, column settings, user-level table preferences, or "all lists should support column configuration", then add or normalize a shared component/persistence helper.
+- Keep persistence local and frontend-only unless the user explicitly asks for server-side user preferences.
 
 ## Avoid
 

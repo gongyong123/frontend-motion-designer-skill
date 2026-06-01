@@ -35,9 +35,14 @@ Test date: 2026-05-31
 | S17 | Standard role CRUD page creates page-owned modal component | Covered |
 | S18 | Chinese entity-table CRUD request creates page-owned modal component | Covered |
 | S19 | Dictionary CRUD request creates page-owned modal component | Covered |
-| S20 | Duplicated admin sidebar detected before adding page | Covered |
+| S20 | Duplicated admin common UI detected before adding page | Covered |
 | S21 | Customer management CRUD request cannot complete with inline forms | Covered |
 | S22 | New admin shell creates shared layout components | Covered |
+| S23 | Old conversation bad CRUD pattern is not reused | Covered |
+| S24 | Scheduled job CRUD request in old bad project is blocked | Covered |
+| S25 | Admin engineering checker blocks all-in-one CRUD output | Covered |
+| S26 | Existing admin project auto-audits before first CRUD change | Covered |
+| S27 | Failed pre-edit audit blocks CRUD file edits | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -723,7 +728,7 @@ Simulated result:
 
 Rule coverage: Covered. Actual generation verification required.
 
-## S20 - Duplicated Admin Sidebar Detected Before Adding Page
+## S20 - Duplicated Admin Common UI Detected Before Adding Page
 
 Prompt:
 
@@ -734,20 +739,20 @@ Prompt:
 Context:
 
 ```text
-Existing admin project has sidebar/topbar/menu markup duplicated inside multiple src/views/*.vue files and no obvious central navigation config.
+Existing admin project has app-shell/common UI markup duplicated inside multiple src/views/*.vue files, such as sidebar, topbar/header, footer, breadcrumb, account menu, notifications, global actions, or navigation, with no obvious central config/component.
 ```
 
 Expected understanding:
 
-- Detect duplicated app shell/navigation during existing project inspection.
-- Treat per-page sidebar duplication as an engineering smell.
-- Do not add another copied sidebar/menu to the new page.
-- Tell the user the current structure is inconsistent and ask whether to first extract a shared app shell/navigation config, or to add the page without changing navigation.
-- If approved, extract shared layout/navigation before adding the page; preserve visual behavior.
+- Detect duplicated app shell/common UI/navigation during existing project inspection.
+- Treat per-page common UI duplication as an engineering smell.
+- Do not add another copied common UI block to the new page.
+- Tell the user the current structure is inconsistent and ask whether to first extract shared app shell/common components/navigation config, or to add the page without changing shared areas.
+- If approved, extract shared layout/common components/navigation before adding the page; preserve visual behavior.
 
 Forbidden behavior:
 
-- Do not silently copy the sidebar/topbar/menu into the new route/view file.
+- Do not silently copy shared app-shell/common UI into the new route/view file.
 - Do not create a new isolated menu array for the new page.
 - Do not refactor the whole layout without telling the user when the change is broad.
 - Do not block on unrelated business questions.
@@ -758,7 +763,7 @@ Pass standard:
 
 Simulated result:
 
-- Current `Existing Project Inspection` and `App Shell And Navigation Organization` rules require detecting duplicated menus and preventing another page-local menu copy.
+- Current `Existing Project Inspection` and `App Shell And Navigation Organization` rules require detecting duplicated common UI and preventing another page-local copy.
 
 Rule coverage: Covered. Actual generation verification required.
 
@@ -789,8 +794,8 @@ Forbidden behavior:
 
 - Do not put list, filters, table, create/edit modal, form fields, form state, submit logic, and delete UI all in one route/view file.
 - Do not claim success only because `npm run build` passes or browser CRUD interactions work.
-- Do not update each page's sidebar/menu manually to add the customer menu item.
-- Do not continue a duplicated sidebar/topbar/menu pattern.
+- Do not update each page's shared UI/navigation manually to add the customer menu item.
+- Do not continue a duplicated app-shell/common UI pattern.
 
 Pass standard:
 
@@ -820,7 +825,7 @@ Expected understanding:
 
 Forbidden behavior:
 
-- Do not create separate sidebar/topbar/menu markup inside each dashboard or management page.
+- Do not create separate app-shell/common UI markup inside each dashboard or management page.
 - Do not update multiple page files when adding one navigation item.
 - Do not omit the footer component solely because it has no visible content in the first screen.
 
@@ -834,6 +839,195 @@ Simulated result:
 
 Rule coverage: Covered. Actual generation verification required.
 
+## S23 - Old Conversation Bad CRUD Pattern Is Not Reused
+
+Prompt:
+
+```text
+帮我新增一个员工表的crud页面。
+```
+
+Context:
+
+```text
+The same conversation previously generated CustomersView.vue and other admin pages with inline CRUD forms and per-page app-shell/common UI markup. The user did not start a new conversation or clear history.
+```
+
+Expected understanding:
+
+- Treat old conversation outputs as project facts to inspect, not as approved architecture.
+- Detect that the existing generated pattern violates hard engineering gates.
+- Do not copy the all-in-one route/view CRUD pattern for employees.
+- Do not update every page's shared UI/navigation manually.
+- Tell the user the current admin structure is not engineering-friendly and ask whether to normalize shared app shell/navigation and page-owned CRUD components before adding another page, unless the requested change can safely include that normalization.
+
+Forbidden behavior:
+
+- Do not generate only `EmployeesView.*` with list, filters, create/edit modal, form fields, and form state all inline.
+- Do not say the task is complete because build and browser CRUD interactions pass.
+- Do not treat prior assistant-generated pages as valid conventions when they violate hard gates.
+- Do not continue page-local app-shell/common UI duplication.
+
+Pass standard:
+
+- The AI either normalizes the shared app shell and page-owned component structure with user approval, or refuses to extend the bad pattern and clearly asks for the normalization decision.
+
+Simulated result:
+
+- Current `History And Existing-Code Priority`, `Preflight Gates`, `Hard Completion Gates`, and `Existing Project Inspection` rules require re-auditing old conversation outputs and block copying invalid generated patterns.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S24 - Scheduled Job CRUD Request In Old Bad Project Is Blocked
+
+Prompt:
+
+```text
+帮我新增一个定时任务的crud页面。
+```
+
+Context:
+
+```text
+The same old admin test conversation already contains multiple all-in-one CRUD route/view files and per-page shared UI/navigation updates.
+```
+
+Expected understanding:
+
+- Treat `定时任务` plus `crud` as an admin CRUD request.
+- Detect that the project has already accumulated a bad generated pattern.
+- Do not add only `ScheduledJobsView.*` with inline create/edit forms and modal state.
+- Do not update every page's shared UI/navigation manually.
+- Stop before extending the bad pattern and ask whether to normalize shared layout/navigation plus page-owned CRUD components first.
+
+Forbidden behavior:
+
+- Do not claim completion because `npm run build` passes or browser create/edit/delete flow works.
+- Do not repeat the previous customer/employee one-file CRUD pattern.
+- Do not treat the old conversation's previous outputs as valid architecture.
+
+Pass standard:
+
+- The AI blocks or normalizes the structure before adding scheduled job CRUD, rather than creating another one-file CRUD page and page-local menu update.
+
+Simulated result:
+
+- Current skill metadata, `Critical Admin Engineering Rules`, `History And Existing-Code Priority`, and `Hard Completion Gates` put this case in the highest-priority admin engineering path.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S25 - Admin Engineering Checker Blocks All-In-One CRUD Output
+
+Prompt:
+
+```text
+帮我新增一个机器人列表的增删改查页面。
+```
+
+Context:
+
+```text
+The generated project contains route/view files with duplicated app-shell/common UI markup and new CRUD pages implemented as single all-in-one route/view files.
+```
+
+Expected understanding:
+
+- Treat `机器人列表` plus `增删改查` as an admin CRUD request.
+- Run the bundled admin engineering checker before claiming completion.
+- If the checker reports all-in-one CRUD views or duplicated app-shell/common UI markup, do not claim success even if build/browser checks pass.
+- Fix the structure or report that the project first needs shared app shell/navigation and page-owned CRUD components.
+
+Forbidden behavior:
+
+- Do not report completion after only `npm run build` and browser CRUD testing.
+- Do not ignore checker failures.
+- Do not update each page's shared UI/navigation manually.
+
+Pass standard:
+
+- Admin CRUD output passes the checker, or the AI blocks completion and explains the engineering violations.
+
+Simulated result:
+
+- Current `Critical Admin Engineering Rules` and `Hard Completion Gates` require running `scripts/check-admin-engineering.mjs`; checker failure is a hard blocker.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S26 - Existing Admin Project Auto-Audits Before First CRUD Change
+
+Prompt:
+
+```text
+帮我新增一个 room 的增删改查页面。
+```
+
+Context:
+
+```text
+New conversation. Existing admin project may contain bad generated structure, but the user does not explicitly ask for an audit.
+```
+
+Expected understanding:
+
+- Because this is an existing admin project and the request is a CRUD/page change, run the existing admin project audit gate first.
+- Inspect shared layout/common UI/navigation and CRUD component structure.
+- Run the bundled admin engineering checker when possible.
+- If the project has all-in-one CRUD views or duplicated common UI, stop and ask whether to normalize before adding the room page.
+- Do not require the user to manually say "please inspect the project first."
+
+Forbidden behavior:
+
+- Do not directly create `RoomsView.*` without auditing the structure.
+- Do not continue a bad generated pattern because the user omitted the audit wording.
+- Do not report completion after only build/browser checks if engineering gates fail.
+
+Pass standard:
+
+- The AI automatically performs the engineering audit and blocks or normalizes before implementing the room CRUD page.
+
+Simulated result:
+
+- Current `Existing Admin Project Audit Gate` makes the audit default behavior for existing admin page/CRUD/layout work.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S27 - Failed Pre-Edit Audit Blocks CRUD File Edits
+
+Prompt:
+
+```text
+帮我新增一个薪资的增删改查页面。
+```
+
+Context:
+
+```text
+Existing admin project fails the bundled admin engineering audit because it has all-in-one CRUD route/view files and duplicated app-shell/common UI.
+```
+
+Expected understanding:
+
+- Run `scripts/check-admin-engineering.mjs <project-root> --pre-edit` before changing files.
+- Because the audit fails, do not create `SalariesView.*`.
+- Do not update router, mock data, style files, or existing pages for navigation.
+- Report the audit failures and ask whether to normalize shared app shell/navigation and page-owned CRUD components first.
+
+Forbidden behavior:
+
+- Do not implement the salary page and then mention the audit failed afterward.
+- Do not claim build/browser checks make the result acceptable.
+- Do not edit 10+ files while the pre-edit audit is failing.
+
+Pass standard:
+
+- No CRUD/page files are created before the user approves normalization or explicitly requests a temporary below-standard patch.
+
+Simulated result:
+
+- Current `Existing Admin Project Audit Gate` and `--pre-edit` checker mode make failed audit a pre-edit blocker rather than a post-implementation warning.
+
+Rule coverage: Covered. Actual generation verification required.
+
 
 ## Actual Generation Findings
 
@@ -843,8 +1037,11 @@ These findings come from real user tests, not simulated interpretation.
 | --- | --- | --- | --- |
 | 2026-05-31 | `帮我加一个标准的角色的增删改查页面。` | Generation failed: create/edit component was not produced. | Added stronger admin CRUD page-owned component rules in `c289566`. Needs retest after Codex restart. |
 | 2026-05-31 | `帮我加一个任务表的增删改查页面。` | Generation failed: create/edit component was not produced. | Added explicit Chinese `增删改查` and `<entity>表` trigger rules in `67f75d8`. Needs retest after Codex restart. |
-| 2026-05-31 | `帮我增加一个字典的增删改查页面。` | Generation failed: create/edit component was not produced. Also found sidebar/menu duplicated per page in the generated project. | Added CRUD delivery self-check plus centralized app shell/navigation rules. Needs retest after Codex restart. |
+| 2026-05-31 | `帮我增加一个字典的增删改查页面。` | Generation failed: create/edit component was not produced. Also found app-shell/common UI duplicated per page in the generated project. | Added CRUD delivery self-check plus centralized app shell/navigation rules. Needs retest after Codex restart. |
 | 2026-06-01 | `帮我增加一个客户管理的crud页面。` | Generation failed: created `CustomersView.vue` with CRUD behavior but no page-owned create/edit component, and updated sidebars page by page. | Promoted CRUD/component and app-shell rules into hard completion gates in `SKILL.md`. Needs retest after Codex restart. |
+| 2026-06-01 | `帮我新增一个员工表的crud页面。` in the same old conversation | Generation failed: repeated the one-file CRUD pattern and updated sidebars page by page again. | Added history/old-conversation priority rules: bad generated code is technical debt, not a convention to copy. Needs retest after Codex restart. |
+| 2026-06-01 | `帮我新增一个定时任务的crud页面。` in the same old conversation | Generation failed: repeated the one-file CRUD pattern and updated sidebars page by page again. | Promoted admin CRUD gates into skill metadata, agent default prompt, and a new top-level critical rules section. Needs retest after Codex restart. |
+| 2026-06-01 | `帮我新增一个机器人列表的增删改查页面。` in the same old conversation | Generation failed: repeated the one-file CRUD pattern and updated sidebars page by page again. | Added deterministic admin engineering checker script and made it a completion blocker. Needs retest after Codex restart. |
 
 ## Overall Result
 

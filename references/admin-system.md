@@ -21,7 +21,7 @@ Goal: help users complete repeated operational tasks quickly and accurately.
 - Use dense but organized information.
 - Prioritize tables, filters, tabs, sidebars, forms, batch actions, and clear state.
 - Keep navigation stable and predictable.
-- Maintain one app shell. Sidebar, topbar/header, footer placeholder, navigation items, route groups, breadcrumbs, and layout chrome should be owned by shared layout/components/config, not duplicated inside every page.
+- Maintain one app shell. Sidebar, topbar/header, footer placeholder, navigation items, route groups, breadcrumbs, global actions, account menu, notifications, and layout chrome should be owned by shared layout/components/config, not duplicated inside every page.
 - Use compact typography and consistent spacing.
 - Cards are for repeated items or panels, not decorative page sections.
 - Admin systems must look like modern operational software, not legacy admin templates.
@@ -72,6 +72,8 @@ When a user asks for a broad admin page, map the wording to a standard frontend 
 - `monitoring page`: status summary, time range controls, chart panels, alert list, refresh state, and compact operational density.
 
 For existing admin projects, find and follow similar pages before creating a new pattern. If no match exists, use these defaults conservatively and avoid adding business-specific logic that was not requested.
+
+If the similar page violates hard engineering gates, such as page-local app shell markup or inline create/edit forms inside the route/view file, reuse only harmless visual/data conventions. Do not repeat the structural violation.
 
 ## Field-Driven Admin Pages
 
@@ -133,6 +135,7 @@ Keep admin pages maintainable by separating page-owned components from shared co
 - For entity-table wording such as `任务表` or `字典表`, infer the feature entity from the wording, such as `task` or `dictionary`, then create the page-owned folder and component using the project's naming style, for example `src/components/pages/task/TaskModal.vue`, `src/components/pages/dictionary/DictionaryModal.vue`, or the framework equivalent.
 - The route/view file should orchestrate page state, filters, table data, and modal open/edit mode; the page-owned modal/drawer component should own form layout, validation display, submit/cancel UI, and local form state.
 - Existing project conventions beat these defaults. Follow current folder naming, casing, colocated component style, and import aliases.
+- Existing project conventions do not beat hard engineering gates. If the current admin pages are all-in-one route/view CRUD files, use this request as the moment to stop the pattern and introduce the page-owned component structure or ask for a normalization pass.
 
 ## App Shell And Navigation Organization
 
@@ -141,12 +144,12 @@ Admin layout chrome must be centralized.
 - Prefer a shared app layout such as `src/layouts/AdminLayout.*`, `src/components/layout/AppShell.*`, framework `layouts/`, or the existing equivalent.
 - In new admin management projects, create explicit shared layout pieces by default: `AdminLayout` or `AppShell`, `Sidebar`, `Topbar` or `Header`, and `Footer`. The footer can be an empty/no-op component when the current UI does not need visible footer content.
 - Prefer a single navigation source such as route meta, `src/router`, `src/config/menu`, `src/navigation`, or an existing sidebar config. Adding a page should update that source instead of copying sidebar markup.
-- A route/page file should render page content, not duplicate the full sidebar, topbar/header, footer, account menu, or global navigation.
-- If an existing project has sidebar/menu markup repeated in multiple page files, treat it as an engineering smell. Do not add another duplicate.
-- If the requested change requires touching navigation and no central navigation source exists, pause and tell the user the current structure is inconsistent. Ask whether to first extract a shared app shell/navigation config, or to add the page without modifying navigation.
+- A route/page file should render page content, not duplicate shared app-shell/common UI such as sidebar, topbar/header, footer, breadcrumbs, account menu, notifications, global actions, or global navigation.
+- If an existing project has common app-shell/layout/UI markup repeated in multiple page files, treat it as an engineering smell. Do not add another duplicate.
+- If the requested change requires touching shared layout/common UI/navigation and no central source exists, pause and tell the user the current structure is inconsistent. Ask whether to first extract shared app shell/common components/navigation config, or to add the page without modifying those shared areas.
 - If the user approves the refactor, extract the app shell first, keep route content separate, and preserve existing visual behavior before adding new page-specific work.
-- Delivery self-check: after adding an admin page, verify exactly where the menu entry lives and whether sidebar/topbar markup was duplicated. Fix duplication before finishing when the change is safely local; otherwise report the issue and ask for the refactor decision.
-- Never update every page's sidebar/menu manually to add one new navigation item. That is a sign the layout is incorrectly duplicated and should be centralized first.
+- Delivery self-check: after adding an admin page, verify exactly where shared UI and navigation entries live and whether app-shell/common UI markup was duplicated. Fix duplication before finishing when the change is safely local; otherwise report the issue and ask for the refactor decision.
+- Never update every page's shared UI or navigation manually to add one new cross-page item. That is a sign the layout/common components are incorrectly duplicated and should be centralized first.
 
 ## Shared Component Decisions
 

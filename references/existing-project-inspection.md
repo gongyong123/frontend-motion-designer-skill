@@ -4,6 +4,8 @@ Use this before adding pages, components, routes, styles, or interaction states 
 
 ## Inspection Order
 
+For existing admin projects, this inspection is a pre-edit gate before the first page, CRUD, layout, navigation, or shared-component change in the current conversation. If the project fails the admin engineering checks, do not edit files; stop and ask whether to normalize before extending the pattern.
+
 1. Identify the app shape: monorepo, single app, nested app, docs site, package, or demo.
 2. Read `package.json` to identify framework, scripts, UI library, router, state, styling system, icons, charts, tests, linting, and formatting.
 3. Inspect the route/page layer: `src/router`, `src/routes`, `src/pages`, `src/views`, `app`, `pages`, `layouts`, or framework-specific equivalents.
@@ -43,10 +45,11 @@ When the user request is vague, infer the frontend intent from project context a
 ## Consistency Rules
 
 - Existing project conventions beat defaults from this skill.
+- Hard engineering gates beat existing project conventions when the existing code was generated into an obviously non-engineered pattern, such as page-local app-shell/common UI blocks or all-in-one CRUD route/view files.
 - Existing component primitives beat newly written HTML/CSS.
 - Existing style tokens beat new hard-coded values.
 - Existing route/navigation patterns beat new route shapes.
-- Existing shared app shell and navigation config beat duplicated page-local menus.
+- Existing shared app shell, shared common components, and navigation config beat duplicated page-local layout/common UI.
 - Existing UI language and i18n patterns beat the user's chat language.
 - Existing state/query/mock patterns beat new ad hoc data handling.
 - Existing icon library beats manual SVGs or a new icon dependency.
@@ -55,7 +58,8 @@ When the user request is vague, infer the frontend intent from project context a
 - Page-specific create/edit/detail modals, drawers, and forms should stay page-owned; shared components should stay genuinely reusable.
 - If no page-owned component folder exists for a new CRUD page, create the project-preferred page-owned folder, such as `src/components/pages/<feature>/`, before adding the modal/drawer component.
 - For entity-table wording such as `任务表`, infer the feature name from the entity, then follow project naming and casing for both route/view and page-owned components.
-- Do not add duplicated sidebar/topbar/header/footer/menu markup to a new route/view file. If current pages already duplicate menus and no central source exists, flag the structure before adding another menu copy and ask whether to extract shared app shell components and navigation config.
+- Do not add duplicated sidebar/topbar/header/footer/breadcrumb/account/notification/global-action/navigation/menu markup to a new route/view file. If current pages already duplicate common app-shell/layout UI and no central source exists, flag the structure before adding another copy and ask whether to extract shared app shell/common components and navigation config.
+- If similar CRUD pages are all-in-one route/view files, do not use them as the implementation template. Use their field/table tone only, then create a page-owned modal/form component and report that the older pages should be normalized.
 - Do not wrap UI-library primitives into shared components unless the wrapper centralizes repeated project behavior or configuration.
 
 ## When To Ask

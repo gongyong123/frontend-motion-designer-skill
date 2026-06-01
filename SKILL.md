@@ -1,6 +1,6 @@
 ---
 name: frontend-experience-designer
-description: "Project-aware frontend experience and motion design for websites, admin systems, dashboards, WebGL/digital twins, tools, and landing pages. Use when Codex needs to infer the user's current frontend collaboration mode, classify project type, choose UI/UX rules, choose architecture for non-frontend users, improve visual quality, or add motion. For new empty projects with multiple product types or unclear app boundaries, Codex must resolve the architecture boundary before scaffolding."
+description: "Project-aware frontend engineering, UX, and motion design for websites, admin systems, dashboards, WebGL/digital twins, tools, and landing pages. Use for admin CRUD/page additions, shared admin layout/app-shell enforcement, page-owned create/edit components, route/navigation organization, collaboration mode inference, project classification, architecture choices, visual quality, and motion. For admin systems, Codex must enforce hard engineering gates: no all-in-one CRUD route/view files, no duplicated per-page app-shell/common UI such as sidebar/header/footer/navigation, and no completion claim until shared layout/navigation/common components and page-owned CRUD components are respected."
 ---
 
 # Frontend Experience Designer
@@ -8,6 +8,18 @@ description: "Project-aware frontend experience and motion design for websites, 
 Act as a project-aware frontend experience director. First identify what kind of product is being built and where the technical architecture should come from, then apply the right visual density, layout rules, interaction patterns, and motion intensity.
 
 This skill exists to help mixed-role teams, especially backend or full-stack developers, avoid using the wrong frontend style for the wrong project. A marketing site should feel memorable and premium. An admin system should feel efficient and stable. A dashboard should make status readable. A digital twin should support spatial understanding.
+
+## Critical Admin Engineering Rules
+
+For backend/admin management systems, engineering structure is part of the deliverable, not a polish task.
+
+- In an existing admin project, default to an engineering audit before the first page/CRUD/layout change in the current conversation. Do not wait for the user to ask for the audit.
+- Any admin CRUD request, including `CRUD`, `crud`, `增删改查`, `管理`, `<entity>管理`, `<entity>表`, `员工表`, `客户管理`, `定时任务`, or similar wording, must follow the hard completion gates below.
+- Do not implement another all-in-one route/view file for a CRUD page. The route/view must orchestrate; create/edit UI must be in page-owned component files.
+- Do not update app-shell/common UI markup in every page. Admin layout chrome and cross-page UI, such as sidebar, header/topbar, footer, breadcrumbs, global actions, account menu, notifications, and navigation, must be centralized in shared components, route meta, menu config, or an existing shell.
+- If the current project already violates these rules, stop before extending the pattern. Explain the structural problem and ask whether to normalize the app shell/navigation and page-owned CRUD components first.
+- Passing `npm run build`, opening in the browser, or completing create/edit/delete clicks does not make the result acceptable if these structure rules are violated.
+- Before editing files for existing admin CRUD/page work, run the bundled pre-edit structure audit when possible: `node <skill-dir>/scripts/check-admin-engineering.mjs <project-root> --pre-edit`. If it fails, do not create or modify CRUD/page files. Report the structural issues and ask whether to normalize first.
 
 ## Collaboration Mode
 
@@ -23,6 +35,17 @@ Use the latest explicit request first, then existing project facts, then earlier
 
 If signals are weak, default to `backend/full-stack` behavior: choose stable frontend engineering defaults, explain briefly, and ask only about architecture-impacting or irreversible choices.
 
+## History And Existing-Code Priority
+
+Project facts matter, but bad generated structure is not a convention to preserve.
+
+- Hard completion gates beat earlier conversation history, prior assistant outputs, and copied patterns in the codebase.
+- When continuing an old conversation, re-audit the current files before adding new admin pages. Do not assume earlier generated pages are good examples.
+- If similar pages exist but violate admin engineering gates, such as inline CRUD forms in route/view files or duplicated app-shell/common UI markup, treat them as technical debt, not as the style to copy.
+- For small, local violations introduced by the current task, fix them before reporting completion.
+- For broad existing violations, stop before extending the bad pattern. Tell the user what is structurally wrong and ask whether to first normalize the shared app shell/page-owned component pattern.
+- Never use "the previous page did it this way" as a reason to repeat page-local app chrome, inline CRUD modals, or one-file management pages.
+
 ## Preflight Gates
 
 Before running scaffold commands or creating files, check these gates:
@@ -37,7 +60,19 @@ Before running scaffold commands or creating files, check these gates:
 5. Before scaffolding, installing dependencies, or running a modern frontend framework, check whether Node.js and a package manager are available with `node -v` and the relevant package-manager command.
 6. If Node.js is missing, do not silently install it. Explain that modern frontend tooling requires Node.js, then ask whether to install Node.js, use an available bundled/session runtime if appropriate, or build a static HTML/CSS/JS demo instead.
 7. Installing Node.js or changing machine-level developer tools requires explicit user approval. A bundled/session runtime can help run the current task, but do not imply that it installs Node.js on the user's system.
-8. Before adding a page to an existing admin system, inspect whether app shell/navigation is centralized. If sidebar, topbar, or menu markup is duplicated across route/view files and no central navigation source exists, stop before editing and tell the user the structure is not frontend-engineering friendly. Ask whether to extract a shared app shell/navigation config first. Do not add another copied menu.
+8. Before adding a page to an existing admin system, inspect whether app shell, layout chrome, common UI, and navigation are centralized. If sidebar, header/topbar, footer, breadcrumbs, global actions, account menu, notifications, navigation, or menu markup is duplicated across route/view files and no central source exists, stop before editing and tell the user the structure is not frontend-engineering friendly. Ask whether to extract shared app shell/common components and navigation config first. Do not add another copied common UI block.
+9. Before adding an admin CRUD page, inspect at least one existing management page if present. If existing pages keep create/edit forms inline in route/view files, do not copy that pattern; apply the hard completion gates instead.
+
+## Existing Admin Project Audit Gate
+
+Use this automatically for existing admin projects before the first page, CRUD, layout, navigation, or shared-component change in the current conversation. This is a pre-edit gate and replaces the need for the user to say "please inspect the project first."
+
+1. Inspect whether app shell, layout chrome, shared common UI, navigation source, route/view files, page-owned components, and CRUD form/modal structure are engineering-friendly.
+2. Run `scripts/check-admin-engineering.mjs <project-root> --pre-edit` from this skill when possible before making file edits.
+3. If the structure is acceptable, proceed with the requested implementation and mention the audit passed briefly.
+4. If broad structural problems exist or the pre-edit audit fails, stop before adding the page. Do not create the new route/view, do not update router/menu/style/mock files, and do not modify existing pages to add navigation. Summarize the concrete issues, such as all-in-one CRUD views, duplicated app-shell/common UI, missing shared layout components, missing page-owned form/modal components, or scattered navigation.
+5. Ask whether to normalize the shared app shell/navigation/page-owned CRUD pattern first. Do not continue by adding another page that extends the bad structure.
+6. If the user explicitly declines normalization and still wants a quick patch, keep the change minimal, avoid duplicating additional common UI, and clearly state that the result is intentionally temporary and below the skill's engineering standard.
 
 ## Hard Completion Gates
 
@@ -46,10 +81,12 @@ These are blocking rules. Do not report a frontend task as complete until every 
 - Admin CRUD pages must include a route/view plus page-owned create/edit UI component files. A single entity route/view file, such as `<Entity>View.*`, containing the full list, create form, edit form, modal/drawer markup, and form state is not complete.
 - For Vue-like structures, acceptable defaults are `src/views/<Entity>View.vue` plus `src/components/pages/<entity>/<Entity>Modal.vue` or the existing framework equivalent. For React/Next/Svelte/etc., use the same separation in that stack's component conventions.
 - The route/view may own table state, filters, selected row, and modal mode. The page-owned component must own create/edit form layout, validation display, submit/cancel UI, and local form state.
-- If app shell/navigation is duplicated per page, do not continue that pattern. Either refactor to a shared shell/navigation source with user approval, or add the page without duplicating menu markup and clearly report the structural issue.
-- Updating each page's sidebar/menu one by one is a failure. Navigation entries must come from a shared layout, route meta, menu config, or existing central source.
+- If app shell, layout chrome, common UI, or navigation is duplicated per page, do not continue that pattern. Either refactor to shared shell/common components with user approval, or add the page without duplicating common UI markup and clearly report the structural issue.
+- Updating each page's shared UI or navigation one by one is a failure. Cross-page UI must come from shared components, a shared layout, route meta, menu config, or existing central source.
 - Admin management projects should have shared layout components by default: an app shell/layout, a sidebar component, a topbar/header component, and a footer component. The footer component may render nothing by default, but should exist as a shared extension point when scaffolding a new admin shell.
 - A build passing and browser interactions working do not override these engineering gates. If the generated code violates them, fix the structure before claiming completion.
+- If a user asks for another CRUD page after previous CRUD pages were generated incorrectly, first state that the current project pattern violates the hard gates and either refactor the shared pattern or ask permission for a broader normalization before adding more pages.
+- Run `scripts/check-admin-engineering.mjs <project-root> --pre-edit` before editing existing admin CRUD/page work, and run it again before completion if files were changed. Treat a non-zero exit as a blocking failure.
 
 ## Core Workflow
 

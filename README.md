@@ -59,6 +59,7 @@ The skill currently covers:
 │   ├── project-classifier.md
 │   └── tool-editor.md
 ├── scripts/
+│   ├── check-admin-engineering.mjs
 │   ├── install-local.bat
 │   ├── install-local.command
 │   ├── install-local.ps1

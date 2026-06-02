@@ -63,7 +63,7 @@ When the user request is vague, infer the frontend intent from project context a
 - Do not add duplicated sidebar/topbar/header/footer/breadcrumb/account/notification/global-action/navigation/menu markup to a new route/view file. If current pages already duplicate common app-shell/layout UI and no central source exists, flag the structure before adding another copy and ask whether to extract shared app shell/common components and navigation config.
 - If similar CRUD pages are all-in-one route/view files, do not use them as the implementation template. Use their field/table tone only, then create a page-owned modal/form component and report that the older pages should be normalized.
 - Do not wrap UI-library primitives into shared components unless the wrapper centralizes repeated project behavior or configuration.
-- Do not introduce a new global column settings component into an existing admin project unless the user asks for column configuration or the project already has a table preference pattern to reuse.
+- Standard CRUD/list pages should include column settings by default. In existing projects, reuse current table preference patterns when present; if absent, add the smallest compatible implementation for the new page when low risk, and avoid refactoring all older tables unless requested.
 
 ## Messy Project Triage
 

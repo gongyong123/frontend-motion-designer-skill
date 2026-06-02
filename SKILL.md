@@ -1,6 +1,6 @@
 ---
 name: frontend-experience-designer
-description: "Project-aware frontend engineering, UX, and motion design for websites, admin systems, dashboards, WebGL/digital twins, tools, and landing pages. Use for admin CRUD/page additions, shared admin layout/app-shell enforcement, page-owned create/edit components, route/navigation organization, collaboration mode inference, project classification, architecture choices, visual quality, and motion. For admin systems, Codex must enforce hard engineering gates: no all-in-one CRUD route/view files, no duplicated per-page app-shell/common UI such as sidebar/header/footer/navigation, and no completion claim until shared layout/navigation/common components and page-owned CRUD components are respected."
+description: "Project-aware frontend engineering, UX, and motion design for websites, admin systems, dashboards, WebGL/digital twins, tools, and landing pages. Use for admin CRUD/page additions, structured Admin CRUD Page Spec Markdown inputs, shared admin layout/app-shell enforcement, page-owned create/edit components, route/navigation organization, collaboration mode inference, project classification, architecture choices, visual quality, and motion. For admin systems, Codex must enforce hard engineering gates: no all-in-one CRUD route/view files, no duplicated per-page app-shell/common UI such as sidebar/header/footer/navigation, and no completion claim until shared layout/navigation/common components and page-owned CRUD components are respected."
 ---
 
 # Frontend Experience Designer
@@ -198,6 +198,7 @@ Do not ask for a primary color unless brand fidelity is central to the request, 
 When the user asks to add a page with broad wording, infer the frontend page pattern from keywords and project context before implementing. Do not treat broad words literally if the project context implies a common product pattern.
 
 - Examples: `list page`, `management page`, `CRUD page`, `detail page`, `edit page`, `form page`, `settings page`, `log page`, `monitoring page`, `dashboard`, `overview`, `profile page`, `search page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `客户管理`, `<entity>管理`, `任务表`, `字典`, `字典表`, and `<entity>表`.
+- If the user provides an Admin CRUD Page Spec Markdown file, section, table, or similar structured CRUD input, read `references/admin-crud-page-spec.md` and treat the spec as the primary frontend input while still applying existing project inspection and admin engineering gates.
 - If the user provides field information through an image, screenshot, table, JSON, spreadsheet, API sample, or text list, treat it as frontend field input. For admin systems, use `references/admin-system.md` to map fields into table columns, filters, forms, details, mock data, and states without inventing business rules.
 - In existing projects, search for similar pages first. Reuse their layout, routing style, navigation placement, components, table/form patterns, state handling, mock/API conventions, naming, spacing, and visual tokens.
 - If no similar page exists, use the smallest standard frontend pattern that satisfies the inferred page type. Keep it complete enough to feel usable, but do not invent business workflows.
@@ -216,6 +217,7 @@ Read only the relevant reference file after classifying the project:
 - `references/existing-project-inspection.md`: use before adding pages/components to an existing project, especially when the request is vague and accuracy depends on current route, layout, component, style, or state conventions.
 - `references/marketing-site.md`: official websites, landing pages, product launch pages, Apple-like premium sites.
 - `references/admin-system.md`: management systems, CRUD, tables, permissions, forms, enterprise software.
+- `references/admin-crud-page-spec.md`: structured Admin CRUD Page Spec input, CRUD field/action/API/search/import/export definitions, semantic link targets, link parameter mapping, and the copyable standard CRUD entry template.
 - `references/dashboard.md`: BI dashboards, monitoring, command centers, data-heavy overview pages.
 - `references/digital-twin.md`: Babylon.js, WebGL, 3D, digital twin, equipment selection, alarms, simulation.
 - `references/tool-editor.md`: canvas editors, workflow builders, configuration tools, creation surfaces.

@@ -14,7 +14,7 @@ Goal: help users complete repeated operational tasks quickly and accurately.
 - Follow the UI language policy from `SKILL.md`: existing project language first, explicit user project language next, default to English when no project or explicit UI-language signal exists. In an empty admin project, a Chinese chat prompt alone should still generate English UI copy.
 - Leave an i18n extension point, such as centralized copy keys or a locale-ready structure, but do not install or wire a full i18n system by default.
 - Leave theme switching extension points, such as CSS variables, theme tokens, and a theme store shape, but do not build a full skin marketplace unless requested.
-- For new empty admin projects, include a lightweight reusable table column settings capability by default. Keep it small: a shared `ColumnSettings` component or framework equivalent, a column visibility/fixed/width config shape, and local persistence such as `localStorage`. Do not build a heavy table platform.
+- For new empty admin projects and generated standard CRUD/list pages, include a lightweight reusable table column settings capability by default. Keep it small: a shared `ColumnSettings` component or framework equivalent, a column visibility/fixed/width config shape, and local persistence such as `localStorage`. Do not build a heavy table platform.
 - Keep future UI designer rules easy to apply by avoiding hard-coded one-off visual values scattered across pages.
 
 ## Visual Rules
@@ -76,6 +76,7 @@ Do not define a full responsive interaction system until the project has design 
 When a user asks for a broad admin page, map the wording to a standard frontend pattern before building.
 
 - `list page`, `management page`, `CRUD page`, `列表页`, `管理页`, `增删改查`, `新增/编辑`, `客户管理`, `<entity>管理`, `字典`, `字典表`, `<entity>表`: page header, toolbar, filter/search area, data table, primary action, row actions, pagination, loading state, empty state, error state, and feedback messages. Standard CRUD pages with create/edit actions must extract the create/edit modal into a page-owned component unless the user or existing project explicitly calls for a drawer.
+- If the user provides a structured Admin CRUD Page Spec Markdown block or file, use `references/admin-crud-page-spec.md`. Generate optional features such as import, export, clone/copy, batch actions, row selection, detail pages, row expansion, tree rows, and clickable link columns only when the spec enables them or the existing project already requires them.
 - `detail page`: page header with back action, summary area, key fields, related panels/tabs, activity/status area, and clear secondary actions.
 - `edit page`, `create page`, `form page`: grouped form sections, validation states, save/cancel actions, dirty/submitting states, and success/error feedback.
 - `settings page`: grouped settings panels, inline help text, toggles/selects/inputs, save state, and reset/cancel behavior when relevant.
@@ -89,6 +90,8 @@ If the similar page violates hard engineering gates, such as page-local app shel
 ## Field-Driven Admin Pages
 
 Use this when the user provides field information through a screenshot, uploaded image, table, spreadsheet, JSON, API sample, schema snippet, database column list, or plain text. The goal is to turn fields into a unified frontend admin page while respecting later interaction and design specifications.
+
+When the user provides a structured Admin CRUD Page Spec, use `references/admin-crud-page-spec.md` first. This section still applies for missing field details and natural-language or image-derived fields.
 
 1. Extract a neutral field model first:
    - field key or inferred key;
@@ -183,12 +186,14 @@ Create shared admin components only when they reduce real repeated work or centr
 
 ## Table Column Settings
 
-Column visibility and ordering are common admin list ergonomics, but they should be introduced at the right scope.
+Column visibility and ordering are standard admin list ergonomics and should be part of generated CRUD/list page logic by default.
 
 - Empty admin project scaffolding: create a lightweight shared column settings component and persistence helper by default, then wire it into CRUD/list/management table pages.
+- Generated standard CRUD/list pages: include column settings by default unless the spec explicitly disables it or the existing project has a clear reason not to.
 - Existing admin project with a column settings or table preference capability: reuse the existing component, composable, store, or table-library feature.
-- Existing admin project without this capability: do not add a new global column settings system just because the user asks for one CRUD/list page. Follow the existing table style. If the table has many fields or the feature would clearly help, mention that a reusable column settings component can be added on request.
-- If the user asks for column show/hide, column settings, user-level table preferences, or "all lists should support column configuration", then add or normalize a shared component/persistence helper.
+- Existing admin project without this capability: add the smallest compatible column settings implementation for the new page and place shared code in the project's shared component/helper area when the structure is low risk. Do not refactor all older tables unless requested.
+- If the existing project structure is medium/high risk, follow messy-project triage before introducing shared table preference code.
+- If the user asks for column show/hide, column settings, user-level table preferences, or "all lists should support column configuration", then add or normalize a shared component/persistence helper across the intended scope.
 - Keep persistence local and frontend-only unless the user explicitly asks for server-side user preferences.
 
 ## Avoid

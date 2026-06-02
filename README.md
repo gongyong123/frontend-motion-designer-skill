@@ -11,6 +11,7 @@ It helps mixed-role teams use AI for frontend tasks without accidentally produci
 - Resolves architecture boundaries for mixed products, such as official website plus admin app.
 - Chooses sensible frontend stack defaults when the user does not care about the stack.
 - Applies type-specific UX, visual density, layout, and motion rules.
+- Supports an optional structured Admin CRUD Page Spec Markdown entry while keeping natural-language CRUD requests available.
 - Enforces runtime preflight checks before using modern frontend tooling.
 - Keeps TypeScript projects TypeScript-first, including `vite.config.ts` for new Vite TS projects.
 - Uses color tokens consistently across buttons, navigation, focus states, forms, charts, and selections.
@@ -46,6 +47,7 @@ The skill currently covers:
 │   └── openai.yaml
 ├── references/
 │   ├── admin-system.md
+│   ├── admin-crud-page-spec.md
 │   ├── architecture-defaults.md
 │   ├── dashboard.md
 │   ├── developer-portal.md
@@ -64,6 +66,8 @@ The skill currently covers:
 │   ├── install-local.command
 │   ├── install-local.ps1
 │   └── install-local.sh
+├── templates/
+│   └── admin-crud-page-spec-template.md
 └── tests/
     └── manual-scenarios.md
 ```
@@ -71,6 +75,12 @@ The skill currently covers:
 ## Testing Status
 
 `tests/manual-scenarios.md` records expectation cases and rule coverage. A scenario is not considered truly passed until a real Codex generation is inspected against its pass standard.
+
+## Admin CRUD Spec Template
+
+Use [references/admin-crud-page-spec.md](references/admin-crud-page-spec.md) when an upstream backend/admin agent can provide structured CRUD page input. This reference explains the rules Codex uses to interpret the spec.
+
+Use [templates/admin-crud-page-spec-template.md](templates/admin-crud-page-spec-template.md) as the clean fill-in template for upstream agents or backend teammates. It covers fields, table rendering, search/filter controls, pagination/sorting, option dictionaries, form validation, form controls, column settings, enabled actions, import/export, API contracts, and clickable table-column semantic targets that the frontend skill resolves against the project router/menu/pages. Natural-language CRUD requests are still supported.
 
 ## Install Locally
 

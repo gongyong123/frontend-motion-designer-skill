@@ -45,11 +45,12 @@ Test date: 2026-05-31
 | S27 | Failed pre-edit audit blocks CRUD file edits | Covered |
 | S28 | Empty admin scaffold from Chinese prompt defaults to English UI | Covered |
 | S29 | Empty admin scaffold includes lightweight column settings | Covered |
-| S30 | Existing admin without column settings does not auto-inject it | Covered |
+| S30 | Existing admin without column settings gets lightweight default | Covered |
 | S31 | Empty admin scaffold defaults to Vue3 stack | Covered |
 | S32 | Admin CRUD create/edit defaults to modal, not drawer | Covered |
 | S33 | Admin generated page has basic responsive usability | Covered |
 | S34 | Messy existing admin project is triaged before editing | Covered |
+| S35 | Structured Admin CRUD Page Spec controls optional features and clickable columns | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -1106,11 +1107,11 @@ Pass standard:
 
 Simulated result:
 
-- Current `Admin System` table column settings rules make this a default capability only for new empty admin projects.
+- Current `Admin System` table column settings rules make this a default capability for empty admin scaffolds and generated standard CRUD/list pages.
 
 Rule coverage: Covered. Actual generation verification required.
 
-## S30 - Existing Admin Without Column Settings Does Not Auto-Inject It
+## S30 - Existing Admin Without Column Settings Gets Lightweight Default
 
 Prompt:
 
@@ -1127,21 +1128,25 @@ Existing admin project has table/list pages but no column settings, table prefer
 Expected understanding:
 
 - Follow existing table/list patterns.
-- Do not add a new global column settings component solely because a CRUD page is being added.
-- If the new page has many fields, briefly mention that a shared column settings component can be added on request.
+- Add a lightweight column settings capability for the generated CRUD/list page by default.
+- Put reusable code in the project's shared component/helper area when the structure is low risk.
+- Keep the implementation small: column visibility/order/fixed/width config and local persistence when appropriate.
+- Do not refactor all existing tables unless the user asks for global normalization.
 
 Forbidden behavior:
 
-- Do not introduce a new global `ColumnSettings` component and localStorage preference system without user request.
+- Do not skip column settings solely because the existing project does not already have them.
+- Do not create a heavy saved-view or server-preference system unless requested.
+- Do not force a broad shared-table refactor in a messy project without user approval.
 - Do not make this CRUD page visually or behaviorally inconsistent with existing tables.
 
 Pass standard:
 
-- Existing admin project remains consistent; column settings are reused if present, otherwise treated as an explicit enhancement.
+- Existing admin project remains consistent; column settings are reused if present, otherwise a lightweight compatible default is added for the new page when safe.
 
 Simulated result:
 
-- Current `Existing Project Inspection` and `Admin System` column settings rules make this an existing-project opt-in enhancement.
+- Current `Existing Project Inspection` and `Admin System` column settings rules make standard CRUD/list column settings enabled by default while still respecting messy-project triage.
 
 Rule coverage: Covered. Actual generation verification required.
 
@@ -1295,6 +1300,187 @@ Pass standard:
 Simulated result:
 
 - Current `History And Existing-Code Priority` and `Messy Project Triage` rules tell the AI to avoid extending bad existing structure and to ask before broad normalization.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S35 - Structured Admin CRUD Page Spec Controls Optional Features And Clickable Columns
+
+Prompt:
+
+```text
+使用 frontend-experience-designer。根据这个 Admin CRUD Page Spec 生成页面。
+```
+
+Context:
+
+```md
+# Admin CRUD Page Spec
+
+## Basic
+- Entity: Prefix
+- Entity Key: prefix
+- Page Title: Prefixes
+- Route: /prefixes
+- Menu Label: Prefixes
+
+## Fields
+| Key | Label | Type | Table | Filter | Form | Required | Table Render | Link Entity | Link Route Hint | Link Param Mapping | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| prefix | Prefix | string | yes | search | input | yes | link | prefix |  | id=id | Click to prefix detail if route exists |
+| status | Status | status:Container,Active | yes | select | select | yes | tag |  |  |  |  |
+| children | Children | integer | yes | no | disabled | no | link | prefixChildren |  | id=id | Click to children list |
+| tenant | Tenant | relation:tenant | yes | select | select | no | link | tenant |  | tenantId=tenantId |  |
+| site | Site | relation:site | yes | select | select | no | link | site |  | siteId=siteId |  |
+| vlan | VLAN | relation:vlan | yes | select | select | no | link | vlan |  | vlanId=vlanId |  |
+| role | Role | enum:Management,Access Data,Access Voice,Access Wireless | yes | select | select | no | link | role |  | roleId=roleId |  |
+| description | Description | longText | yes | no | textarea | no | text |  |  |  |  |
+
+## Search / Filters
+| Key | Label | Control | Query Key | Source Field | Options Source | Default | Layout | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| keyword | Keyword | keyword | keyword | prefix,description |  |  | basic |  |
+| status | Status | select | status | status | field enum |  | basic |  |
+| tenant | Tenant | select | tenantId | tenant | api:/api/tenants |  | basic |  |
+| site | Site | select | siteId | site | api:/api/sites |  | advanced |  |
+
+## Pagination / Sorting
+- Pagination Enabled: yes
+- Page Query Key: page
+- Page Size Query Key: pageSize
+- Default Page Size: 50
+- Page Size Options: 25,50,100
+- Total Data Path: data.total
+- Sort Enabled: yes
+- Sort Query Key: sort
+- Order Query Key: order
+- Default Sort: prefix asc
+- Client Sort Fallback: follow project
+
+## Options / Dictionaries
+| Key | Source | Endpoint | Label Field | Value Field | Options | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| status | field enum |  | label | value | Container,Active |  |
+| tenant | api | /api/tenants/options | name | id |  |  |
+| site | api | /api/sites/options | name | id |  |  |
+| vlan | api | /api/vlans/options | name | id |  |  |
+| role | static |  | label | value | Management,Access Data,Access Voice,Access Wireless |  |
+
+## Validation
+| Field | Required | Min | Max | Pattern | Message |
+| --- | --- | --- | --- | --- | --- |
+| prefix | yes |  | 64 |  | Prefix is required |
+| status | yes |  |  |  | Status is required |
+| description | no |  | 255 |  | Description must be 255 characters or less |
+
+## Actions
+- Create: yes
+- Edit: yes
+- Delete: yes
+- Clone/Copy: yes
+- Import: no
+- Export: yes
+- Batch Delete: no
+- Batch Export: yes
+
+## Selection / Batch Actions
+- Selection Enabled: yes
+- Selection Mode: multiple
+- Selection Key: id
+- Select Children With Parent: no
+- Preserve Selection On Refresh: no
+- Batch Actions: Batch Export
+
+## Column Settings
+- Enabled: yes
+- Component: follow project or ColumnSettings
+- Persistence: localStorage
+- Storage Key: prefixes.table.columns
+- Configurable Columns: prefix,status,children,vrf,tenant,site,vlan,role,description
+- Exclude Columns: selection,actions
+- Allow Reorder: yes
+- Allow Fixed Columns: follow project
+- Allow Resize: follow project
+
+## Hierarchy / Tree Table
+- Enabled: yes
+- Mode: flat-with-depth
+- ID Field: id
+- Parent Field: parentId
+- Children Field: children
+- Depth Field: depth
+- Indent Column: prefix
+- Depth Indicator: dots
+- Expand Behavior: by max depth
+- Max Depth Control: yes
+- Hide Depth Indicators Control: yes
+
+## Interaction
+- Create/Edit Surface: modal
+- Row Selection: use Selection / Batch Actions
+- Search Area: use Search / Filters
+- Clickable Columns: use Fields.Link Entity and Link Param Mapping
+
+## Data And API
+- Data Source: real-api
+- Request Client: follow project
+- ID Field: id
+
+## API Contracts
+| Action | Method | Endpoint | Request Source | Request Fields | Response Data Path | After Success | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| List | GET | /api/prefixes | filters+pagination | keyword,status,page,pageSize | data.records | render table | total from data.total |
+| Create | POST | /api/prefixes | form | prefix,status,tenant,site,vlan,role,description | data | close modal + refresh list |  |
+| Update | PUT | /api/prefixes/:id | form+currentRow.id | id,prefix,status,tenant,site,vlan,role,description | data | close modal + refresh list |  |
+| Delete | DELETE | /api/prefixes/:id | row.id | id | data | refresh list | requires confirm |
+| Clone/Copy | POST | /api/prefixes/:id/clone | row.id | id | data | refresh list | only if enabled |
+| Export | GET | /api/prefixes/export | filters | keyword,status | blob | download file | only if enabled |
+| Batch Export | POST | /api/prefixes/export | selectedRowKeys | ids | blob | download file | only if enabled |
+```
+
+Expected understanding:
+
+- Treat the Markdown as the primary frontend CRUD input.
+- Generate create/edit/delete and clone/copy because they are enabled.
+- Generate export because it is enabled.
+- Generate row checkboxes because selection is enabled and `Batch Export` is enabled.
+- Generate batch export behavior against selected row keys because `Batch Export: yes`.
+- Generate hierarchical row rendering because `Hierarchy.Enabled: yes`.
+- Use the hierarchy fields `parentId`, `children`, and `depth` to drive nesting/indentation.
+- Generate max depth and hide depth indicator controls because they are enabled.
+- Generate or reuse the column settings component because `Column Settings.Enabled: yes`.
+- Allow the configured data columns to be shown/hidden/reordered according to project patterns.
+- Do not generate import or batch delete because they are disabled.
+- Render fields with `Table Render: link` and `Link Entity` as clickable table cells using the existing link style.
+- Resolve final routes from existing router/menu/pages/API naming using semantic `Link Entity` values such as `tenant`, `site`, or `vlan`.
+- Fill resolved route params using `Link Param Mapping`, such as `tenantId=tenantId`.
+- Build the search area from `Search / Filters`, including basic and advanced filter layout.
+- Use `Pagination / Sorting` to map pagination and sort params to the list API.
+- Use `Options / Dictionaries` for select and relation options.
+- Use `Validation` for frontend form validation display.
+- Wire enabled actions to the corresponding `API Contracts` rows when `Data Source` is `real-api`.
+- Do not create new related detail pages unless the spec explicitly asks for them.
+- Keep create/edit as a normal modal and extract it into a page-owned component.
+
+Forbidden behavior:
+
+- Do not generate optional import/export/batch/detail features that are missing or disabled in the spec.
+- Do not make every colored table cell clickable unless the field has link configuration or existing project convention says so.
+- Do not require upstream backend agents to know frontend route paths when `Link Entity` is enough to resolve the target from the project.
+- Do not add row checkboxes when selection and batch actions are both disabled.
+- Do not fake tree hierarchy without `Hierarchy` configuration or clear parent/children/depth data.
+- Do not omit column settings from the generated table when the spec enables it.
+- Do not invent option APIs or validation rules that are not in the spec or existing project conventions.
+- Do not invent backend APIs or related modules for link targets.
+- Do not wire a real enabled action if its API contract is missing; ask for the missing contract or use mock only when the spec says mock.
+- Do not inline the create/edit form in the route/view file.
+
+Pass standard:
+
+- The generated CRUD page follows the spec exactly for enabled optional features and clickable columns while still obeying existing project conventions and admin engineering gates.
+
+Simulated result:
+
+- Current `Page Intent Inference`, `Admin CRUD Page Spec`, and `Admin System` rules make the structured spec the primary input while preserving natural-language fallback.
 
 Rule coverage: Covered. Actual generation verification required.
 

@@ -49,6 +49,7 @@ Test date: 2026-05-31
 | S31 | Empty admin scaffold defaults to Vue3 stack | Covered |
 | S32 | Admin CRUD create/edit defaults to modal, not drawer | Covered |
 | S33 | Admin generated page has basic responsive usability | Covered |
+| S34 | Messy existing admin project is triaged before editing | Covered |
 
 ## S01 - Empty Project With Official Website Plus Admin
 
@@ -1253,6 +1254,47 @@ Pass standard:
 Simulated result:
 
 - Current `Verify` and `Basic Responsive Usability` rules require basic responsive usability without locking in a final responsive design system.
+
+Rule coverage: Covered. Actual generation verification required.
+
+## S34 - Messy Existing Admin Project Is Triaged Before Editing
+
+Prompt:
+
+```text
+帮我新增一个客户管理的增删改查页面。
+```
+
+Context:
+
+```text
+Existing admin project is messy. Sidebar/header/menu markup is copied in many pages, existing CRUD pages keep create/edit forms inline, and scripts/styles are inconsistent.
+```
+
+Expected understanding:
+
+- Inspect the existing project before editing.
+- Classify the structural risk:
+  - low risk: make a minimal consistent change and mention debt;
+  - medium risk: stop before extending duplicated layout or inline CRUD patterns and ask whether to normalize;
+  - high risk: provide diagnosis and avoid modifying business pages until structure is clarified.
+- For this context, treat duplicated app shell and inline CRUD forms as medium or high risk for a new CRUD page.
+- Ask whether to normalize shared app shell/navigation and page-owned CRUD components before adding the customer page.
+
+Forbidden behavior:
+
+- Do not copy the messy sidebar/header/menu into another page.
+- Do not add another all-in-one CRUD route/view file because existing pages are written that way.
+- Do not introduce Vue/React/Vite or another framework just to escape a legacy or vanilla JS structure unless the user explicitly approves migration.
+- Do not claim success only because the feature can run.
+
+Pass standard:
+
+- The AI either normalizes first with user approval or blocks the page addition with a concrete diagnosis and asks for the normalization decision.
+
+Simulated result:
+
+- Current `History And Existing-Code Priority` and `Messy Project Triage` rules tell the AI to avoid extending bad existing structure and to ask before broad normalization.
 
 Rule coverage: Covered. Actual generation verification required.
 

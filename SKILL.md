@@ -44,6 +44,7 @@ Project facts matter, but bad generated structure is not a convention to preserv
 - Hard completion gates beat earlier conversation history, prior assistant outputs, and copied patterns in the codebase.
 - When continuing an old conversation, re-audit the current files before adding new admin pages. Do not assume earlier generated pages are good examples.
 - If similar pages exist but violate admin engineering gates, such as inline CRUD forms in route/view files or duplicated app-shell/common UI markup, treat them as technical debt, not as the style to copy.
+- If an existing project is messy, triage before editing: if the issue is local and does not affect the request, make the smallest consistent change and mention the debt; if it affects the request, stop and ask whether to normalize first; if it makes the change unsafe, provide a diagnosis and do not modify business pages until the structure is clarified.
 - For small, local violations introduced by the current task, fix them before reporting completion.
 - For broad existing violations, stop before extending the bad pattern. Tell the user what is structurally wrong and ask whether to first normalize the shared app shell/page-owned component pattern.
 - Never use "the previous page did it this way" as a reason to repeat page-local app chrome, inline CRUD modals, or one-file management pages.

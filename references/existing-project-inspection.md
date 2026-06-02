@@ -65,6 +65,16 @@ When the user request is vague, infer the frontend intent from project context a
 - Do not wrap UI-library primitives into shared components unless the wrapper centralizes repeated project behavior or configuration.
 - Do not introduce a new global column settings component into an existing admin project unless the user asks for column configuration or the project already has a table preference pattern to reuse.
 
+## Messy Project Triage
+
+Existing projects can be inconsistent without making every request a full refactor. Classify the structural risk before editing.
+
+- Low risk: inconsistencies are local and do not affect the requested change, such as uneven spacing, old class names, or a nearby one-off style. Make the smallest consistent change, avoid adding a new pattern, and mention the debt briefly when useful.
+- Medium risk: the inconsistency affects the requested change, such as duplicated sidebar/header/menu, missing shared navigation source, inline CRUD modal forms, or scattered style rules that the new page would need to copy. Stop before extending the pattern and ask whether to normalize first.
+- High risk: the project shape is unclear or unsafe to edit, such as multiple competing entry points, global variable conflicts, unclear script load order, duplicated business logic, or styles that unpredictably override each other. Do not modify business pages; provide a concise diagnosis and suggest a normalization task.
+
+If the user declines normalization and still asks for a quick patch, keep the patch local, avoid duplicating more common UI, do not introduce new framework dependencies, and clearly state that the result is temporary and below the skill's engineering standard.
+
 ## When To Ask
 
 Ask only when a missing decision affects integration or consistency:

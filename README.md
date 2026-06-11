@@ -12,9 +12,10 @@ It helps mixed-role teams use AI for frontend tasks without accidentally produci
 - Chooses sensible frontend stack defaults when the user does not care about the stack.
 - Applies type-specific UX, visual density, layout, and motion rules.
 - Supports an optional structured Admin CRUD Page Spec Markdown entry while keeping natural-language CRUD requests available.
+- Supports CRUD entries with optional object detail pages, route-driven detail tabs, related cards/tables, and contextual related-create defaults.
 - Enforces runtime preflight checks before using modern frontend tooling.
 - Keeps TypeScript projects TypeScript-first, including `vite.config.ts` for new Vite TS projects.
-- Uses color tokens consistently across buttons, navigation, focus states, forms, charts, and selections.
+- Follows the current or selected UI library's component defaults for admin visuals; for empty admin projects with no stack preference, Naive UI is only the default library choice, while the default product primary color is admin blue `#2F63F6` unless the user provides another brand color.
 - Avoids legacy admin templates such as black sidebars, flat gray backgrounds, and disconnected white cards.
 
 ## Product Types
@@ -36,7 +37,7 @@ The skill currently covers:
 - Treat user role as a temporary collaboration mode, not a fixed identity.
 - Do not infer business logic that belongs outside frontend engineering.
 - Make product UI feel interactive and complete, even with mock data.
-- Prefer cohesive design tokens over scattered one-off visual values.
+- Prefer existing project UI systems or the selected UI library defaults over invented one-off visual values.
 
 ## Repository Structure
 
@@ -46,8 +47,18 @@ The skill currently covers:
 ├── agents/
 │   └── openai.yaml
 ├── references/
-│   ├── admin-system.md
-│   ├── admin-crud-page-spec.md
+│   ├── admin/
+│   │   ├── framework.md
+│   │   ├── layout-guidelines.md
+│   │   ├── detail-layout-guidelines.md
+│   │   ├── crud-page-spec.md
+│   │   ├── crud-page-spec-authoring-guide.md
+│   │   ├── crud-page-spec-template.md
+│   │   ├── crud-page-spec-samples.md
+│   │   ├── crud-page-spec-sample-customers.md
+│   │   ├── crud-page-spec-sample-orders.md
+│   │   ├── crud-page-spec-sample-shipments.md
+│   │   └── crud-page-spec-sample.md
 │   ├── architecture-defaults.md
 │   ├── dashboard.md
 │   ├── developer-portal.md
@@ -66,8 +77,6 @@ The skill currently covers:
 │   ├── install-local.command
 │   ├── install-local.ps1
 │   └── install-local.sh
-├── templates/
-│   └── admin-crud-page-spec-template.md
 └── tests/
     └── manual-scenarios.md
 ```
@@ -78,9 +87,21 @@ The skill currently covers:
 
 ## Admin CRUD Spec Template
 
-Use [references/admin-crud-page-spec.md](references/admin-crud-page-spec.md) when an upstream backend/admin agent can provide structured CRUD page input. This reference explains the rules Codex uses to interpret the spec.
+Use [references/admin/crud-page-spec.md](references/admin/crud-page-spec.md) when an upstream backend/admin agent can provide structured CRUD page input. This reference explains the rules Codex uses to interpret the spec, including optional detail pages, object header actions, detail fields, related tabs, and related create defaults.
 
-Use [templates/admin-crud-page-spec-template.md](templates/admin-crud-page-spec-template.md) as the clean fill-in template for upstream agents or backend teammates. It covers fields, table rendering, search/filter controls, pagination/sorting, option dictionaries, form validation, form controls, column settings, enabled actions, import/export, API contracts, and clickable table-column semantic targets that the frontend skill resolves against the project router/menu/pages. Natural-language CRUD requests are still supported.
+Use [references/admin/crud-page-spec-authoring-guide.md](references/admin/crud-page-spec-authoring-guide.md) as the detailed authoring guide for backend teammates or upstream agents. It explains how to fill the CRUD/detail spec from real business fields, APIs, actions, related objects, detail tabs, and contextual create defaults.
+
+Use [references/admin/crud-page-spec-template.md](references/admin/crud-page-spec-template.md) as the clean fill-in template for upstream agents or backend teammates. It covers fields, table rendering, search/filter controls, pagination/sorting, option dictionaries, form validation, form controls, column settings, enabled actions, import/export, detail page routing, detail cards, related tabs, API contracts, and clickable semantic targets that the frontend skill resolves against the project router/menu/pages. Natural-language CRUD requests are still supported.
+
+Use [references/admin/crud-page-spec-sample.md](references/admin/crud-page-spec-sample.md) as a realistic filled sample for testing whether Codex interprets structured CRUD inputs correctly.
+
+Use [references/admin/crud-page-spec-samples.md](references/admin/crud-page-spec-samples.md) as maintainer example specs for manual QA. They cover Customers, Orders, and Shipments, including cross-page detail links, route-driven detail tabs, related tables, responsive card-grid tabs, and contextual related-create default values. They are not special trigger phrases; normal generation still follows the structured spec, project conventions, and admin detail/layout rules.
+
+## Default Admin Layout Guidelines
+
+Use [references/admin/layout-guidelines.md](references/admin/layout-guidelines.md) as the default admin shell and CRUD layout contract. It defines sidebar/topbar/account/logout/breadcrumb/notification placement, fixed CRUD list structure, page-level versus table-tool actions, advanced filter behavior, content surfaces, and modal/page layout boundaries. It does not define a custom UI skin; existing projects should follow their current UI library/design system, empty admin projects should follow the selected UI library defaults, and Naive UI is only the default choice when no stack or UI library is specified. For empty admin projects without a brand color, configure the selected UI library's primary theme to admin blue `#2F63F6` instead of inheriting unrelated library default accents such as green.
+
+Use [references/admin/detail-layout-guidelines.md](references/admin/detail-layout-guidelines.md) as the default admin object-detail layout contract. It defines `/entity/:id/` and `/entity/:id/:tab/` tab routes, object headers, configurable header actions, key-value detail cards, field display renderers, 50% detail-card grids, 100% related-tab tables, responsive card grids, related create/edit default-value injection, and detail-page component organization.
 
 ## Install Locally
 
@@ -194,7 +215,7 @@ The skill is being tuned through practical frontend generation tests. Recent imp
 - Dynamic collaboration mode inference
 - Node.js and package-manager preflight checks
 - TypeScript project consistency rules
-- Color token defaults
-- Modern admin visual baseline rules
+- Admin shell and CRUD layout defaults
+- UI-library default visual-source rules for admin projects
 
-Future tuning will focus on stronger UI and interaction specifications while keeping the skill scoped to frontend engineering and experience quality.
+Future tuning can layer explicit UI specifications on top of the fixed admin layout contract while keeping the skill scoped to frontend engineering and experience quality.

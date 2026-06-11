@@ -54,6 +54,8 @@ AppShell
 ### Scroll Model
 
 - Admin shells use a fixed viewport-height layout by default. Scrollable regions are independent: Sidebar navigation scrolls when menu items overflow, and Main content scrolls when page content overflows.
+- The shared shell must visually fill the entire browser viewport at every normal admin route. Use an explicit viewport-height contract on the app root or shell, such as `height: 100vh`, `height: 100dvh`, `min-height: 100vh`, `h-screen`, or the project equivalent. Do not rely on content height alone.
+- `html`, `body`, the app mount node, and the shared shell must not leave the Sidebar shorter than the viewport. The Sidebar account/logout area should sit at the bottom edge of the viewport when content is short.
 - Do not let the whole browser document scroll in a way that moves the Topbar, the entire Sidebar, or both regions together during normal admin page scrolling.
 - Use a shell structure where the root app fills the viewport, Sidebar owns its own vertical region, Topbar occupies the top content row, and the main content region is an independent vertical scroll container.
 - Sidebar brand and account/logout areas stay fixed inside the sidebar. Only the sidebar navigation area may scroll when navigation items overflow.

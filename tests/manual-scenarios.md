@@ -1892,6 +1892,14 @@ Simulated result:
 
 Rule coverage: Covered. Actual generation verification required.
 
+Additional failure example:
+
+- If a screenshot shows the Sidebar ending above the viewport bottom, with the account/logout block floating in the middle of the page and page background continuing below it, the shell did not occupy the full viewport height.
+- Fix by making `html`, `body`, the app mount node, and the shared shell/app layout fill the viewport, and by keeping the shell overflow contained.
+- The admin engineering check should fail projects that have a shared shell/layout but no viewport-height, overflow containment, or independent scroll signals.
+
+Rule coverage: Script-enforced plus visual verification required.
+
 
 ## S46 - Admin CRUD Spec Generates Route-Driven Detail Page
 

@@ -17,15 +17,15 @@ if command -v rsync >/dev/null 2>&1; then
   rsync -a --delete \
     --exclude ".git" \
     --exclude "tests" \
-    --exclude "scripts" \
     --exclude "README.md" \
     "$REPO_ROOT/" "$TARGET/"
 else
   mkdir -p "$TARGET"
-  rm -rf "$TARGET/agents" "$TARGET/references"
+  rm -rf "$TARGET/agents" "$TARGET/references" "$TARGET/scripts"
   cp -R "$REPO_ROOT/SKILL.md" "$TARGET/"
   cp -R "$REPO_ROOT/agents" "$TARGET/"
   cp -R "$REPO_ROOT/references" "$TARGET/"
+  cp -R "$REPO_ROOT/scripts" "$TARGET/"
 fi
 
 echo "Installed $SKILL_NAME to $TARGET"

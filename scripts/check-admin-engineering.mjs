@@ -64,6 +64,7 @@ const allInOneCrudViews = [];
 const crudLayoutFailures = [];
 const detailLayoutFailures = [];
 const overviewLayoutFailures = [];
+const shellLayoutFailures = [];
 
 function looksLikeCrudViewText(text) {
   return (
@@ -286,6 +287,53 @@ for (const file of viewFiles) {
   }
 }
 
+const shellCandidateFiles = srcFiles.filter((file) => {
+  const rel = path.relative(root, file);
+  const name = path.basename(file);
+  const text = read(file);
+  return (
+    /src\/(?:layouts?|layout|components\/layouts?|components\/layout)\//i.test(rel) ||
+    /(AppShell|AdminLayout|MainLayout|DashboardLayout|BaseLayout|Sidebar|SideNav|Topbar|Header)\.(vue|tsx|jsx|svelte)$/i.test(name) ||
+    /\b(AppShell|AdminLayout|MainLayout|DashboardLayout|Sidebar|SideNav|Topbar)\b/i.test(text) ||
+    /class(Name)?=["'][^"']*(app-shell|admin-layout|layout-shell|main-layout|sidebar|side-nav|sidenav|topbar|top-bar|content-scroll|main-content)[^"']*["']/i.test(text)
+  );
+});
+
+if (shellCandidateFiles.length) {
+  const shellText = `${shellCandidateFiles.map((file) => read(file)).join("\n")}\n${styleText}`;
+  const shellRelList = shellCandidateFiles.map((file) => path.relative(root, file));
+  const directViewportHeightSignal =
+    /\b(?:height|min-height|minHeight)\s*[:=]\s*["'`]?(?:100(?:dvh|svh|vh)|calc\s*\(\s*100(?:dvh|svh|vh))/i.test(shellText) ||
+    /\b(?:h-screen|min-h-screen|h-dvh|min-h-dvh|min-h-\[100dvh\]|h-\[100dvh\])\b/i.test(shellText);
+  const rootPercentHeightSignal =
+    /(?:html|body|#app|#root)[\s\S]{0,260}\bheight\s*:\s*100%/i.test(shellText) &&
+    /\b(?:height|min-height|minHeight)\s*[:=]\s*["'`]?100%/i.test(shellText);
+  const viewportHeightSignal = directViewportHeightSignal || rootPercentHeightSignal;
+  const overflowContainmentSignal =
+    /\boverflow\s*:\s*hidden\b/i.test(shellText) || /\boverflow-hidden\b/i.test(shellText);
+  const independentScrollSignal =
+    /\boverflow(?:-y)?\s*:\s*auto\b/i.test(shellText) ||
+    /\b(?:overflow-auto|overflow-y-auto|scroll-container|content-scroll|main-scroll|nav-scroll)\b/i.test(shellText);
+
+  if (!viewportHeightSignal) {
+    shellLayoutFailures.push(
+      `Shared admin shell/layout lacks an explicit viewport-height contract. Add height/min-height 100vh/100dvh, h-screen, or root 100% height propagation so Sidebar reaches the viewport bottom. Candidates: ${shellRelList.join(", ")}.`
+    );
+  }
+
+  if (!overflowContainmentSignal) {
+    shellLayoutFailures.push(
+      `Shared admin shell/layout lacks overflow containment. Add overflow: hidden (or framework equivalent) to the app shell/root so normal page scrolling does not move the Sidebar/Topbar. Candidates: ${shellRelList.join(", ")}.`
+    );
+  }
+
+  if (!independentScrollSignal) {
+    shellLayoutFailures.push(
+      `Shared admin shell/layout lacks independent scroll-region signals. Main content and Sidebar navigation should own scoped overflow such as overflow: auto / overflow-y: auto. Candidates: ${shellRelList.join(", ")}.`
+    );
+  }
+}
+
 if (allInOneCrudViews.length) {
   failures.push(
     [
@@ -365,6 +413,16 @@ if (overviewLayoutFailures.length) {
       "Admin Overview visual stability violations detected.",
       "Empty admin Overview pages may use neutral placeholder content, but status/metric/progress cards must not overlap, clip, or squeeze text. Use stable grid/flex layouts with gaps, wrapping, min-width: 0, and responsive constraints before completion.",
       ...overviewLayoutFailures.map((item) => `- ${item}`),
+    ].join("\n")
+  );
+}
+
+if (shellLayoutFailures.length) {
+  failures.push(
+    [
+      "Admin shell viewport-height/scroll contract violations detected.",
+      "Admin framework layout must fill the browser viewport: the shared shell/root should own viewport height and overflow containment, while Main content and Sidebar navigation use independent scroll regions. A Sidebar/account block ending above the viewport bottom is incomplete.",
+      ...shellLayoutFailures.map((item) => `- ${item}`),
     ].join("\n")
   );
 }
